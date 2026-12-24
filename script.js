@@ -1,0 +1,485 @@
+const CONFIG = {
+  name: "Akani",
+  from: "Bra Kholo",
+  password: "uncle faouzi",                       
+  hint: "Your favourite icecream store🍦🍨",
+  song: "",                                   
+  intro: "Today a little corner of the internet belongs to you. I built every pixel of it myself.",
+
+  wrapped: [
+    { label: "Your 2026, Special Wrapped", big: "✨", text: "A year in review. Starring you!!!🫵🏿🫵🏿" },
+    { label: "Times you made me laugh", big: "1,284", text: "Comedian." },
+    { label: "Top word of your year", big: "'Bitch'", text: "It's stuck in my head now." },
+    { label: "Moment of the year", big: "The night just after HypeNation", text: "I just wanted the conversation to go on and on and on..." },
+    { label: "Your personality type", big: "Very Talkative", text: "Rare. Iconic. Dramatic. Mabalabala" }
+  ],
+
+  memories: [
+    { title: "The day we met", text: "You looked really shy, got to know you and found out you were the opposite." },
+    { title: "That inside joke", text: "Explain it badly, she'll laugh anyway." },
+    { title: "When you had my back", text: "You were by my side on in my lowest, when i was facing COS110, when i was losing faith, i think you are very wise🤞." },
+    { title: "The funniest disaster", text: "Every friendship has one." },
+    { title: "Something I never told you", text: "You are a blessing to my life, my manna from heaven." },
+    { title: "What's next", text: "With a lot planned for next year, i'll be there when you need me." }
+  ],
+
+  messages: [
+    { from: "Mom", text: "Happy birthday, my angel. Proud of you every single day.", photo: "" },
+    { from: "Best friend", text: "Another year of being the funniest person I know.", photo: "" },
+    { from: "Cousin", text: "Have the best day ever — you deserve it.", photo: "" }
+    // photo can be "images/mom.jpg"; add video: "clips/mom.mp4" for video messages
+  ],
+
+  candles: 5,
+
+  letterTitle: "These are for you.",
+  letter: [
+    "You asked me once to code you a rose. I didn't want to give you just one.",
+    "If next time you want roses, you can stare in the mirror. Real roses fade. These won't.",
+    "Happy birthday. Thank you for being exactly who you are, you are deeply appreciated❤️."
+  ]
+};
+/* ===================================================================== */
+
+const $ = id => document.getElementById(id);
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+/* ---------- scene switching ---------- */
+const onEnter = {};
+function go(id) {
+  document.querySelectorAll('.scene').forEach(s => s.classList.toggle('active', s.id === id));
+  if (onEnter[id]) onEnter[id]();
+}
+
+/* ---------- gate ---------- */
+$('hint').textContent = CONFIG.hint;
+function tryUnlock() {
+  const v = $('pw').value.trim().toLowerCase();
+  if (v === CONFIG.password.toLowerCase()) {
+    if (CONFIG.song) { const a = new Audio(CONFIG.song); a.loop = true; a.volume = .6; a.play().catch(() => {}); }
+    go('intro');
+  } else {
+    const g = $('gate'); g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake');
+  }
+}
+$('pwBtn').onclick = tryUnlock;
+$('pw').addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
+
+/* ---------- intro ---------- */
+$('herName').textContent = CONFIG.name;
+onEnter.intro = () => {
+  burst(innerWidth / 2, innerHeight / 3, 120);
+  const t = $('typed'); t.textContent = ''; let i = 0;
+  (function type() { if (i <= CONFIG.intro.length) { t.textContent = CONFIG.intro.slice(0, i++); setTimeout(type, 38); } })();
+};
+
+// Put your mp3 files in a "music" folder next to index.html
+const SONGS = [
+    
+  "music/DRIVE ME CRAZY.mp3",
+  "music/6lack pretty Little Fears Ft J Cole verse Lyrical Video.mp4",
+  "music/xiluva.mp4",
+  "music/Loatinover Pounds - 5 Roses (Official Audio).mp4"
+
+  
+];
+
+let current = 0;
+const player = new Audio(SONGS[current]);
+player.preload = "auto"
+player.volume = 0.6;
+
+// When a song ends, start the next one
+let fadeInterval = null;
+
+function fadeVolume(target, duration = 2000) {
+  clearInterval(fadeInterval);
+  const steps = 40;
+  const stepTime = duration / steps;
+  const volStep = (target - player.volume) / steps;
+
+fadeInterval = setInterval(() => {
+    const nextVol = player.volume + volStep;
+    if ((volStep > 0 && nextVol >= target) || (volStep < 0 && nextVol <= target)) {
+      player.volume = target;
+      clearInterval(fadeInterval);
+      if (target === 0) player.pause();
+    } else {
+      player.volume = Math.max(0, Math.min(1, nextVol));
+    }
+  }, stepTime);
+}
+
+
+player.addEventListener("ended", () => {
+  current = (current + 1) % SONGS.length; // back to song 1 after the last
+  player.src = SONGS[current];
+  player.play();
+});
+
+// Browsers only allow sound after a tap, so start on her first tap
+function startMusic() {
+  if (player.paused) {
+    player.volume = 0;
+    player.play().then(() => {
+      fadeVolume(0.6, 1500);
+    }).catch(() => {});
+  }
+}
+
+// Browsers only allow sound after a tap, so start on her first tap
+document.addEventListener("pointerdown", startMusic, { once: true });
+
+// Use this in your music toggle button
+function toggleMusic() {
+  if (player.paused) {
+    startMusic();
+  } else {
+    fadeVolume(0, 800); // 0.8-second smooth fade out before pausing
+  }
+}
+
+
+/* ---------- wrapped ---------- */
+const grads = [
+  'linear-gradient(160deg,#ff3d6e,#7b1fa2)', 'linear-gradient(160deg,#1db954,#0b4d2a)',
+  'linear-gradient(160deg,#ff8a00,#e52e71)', 'linear-gradient(160deg,#4158d0,#c850c0)',
+  'linear-gradient(160deg,#f7b733,#fc4a1a)', 'linear-gradient(160deg,#00c6ff,#0072ff)'
+];
+let wi = 0;
+$('bars').innerHTML = CONFIG.wrapped.map(() => '<i></i>').join('');
+function renderWrapped() {
+  const s = CONFIG.wrapped[wi];
+  $('story').style.background = grads[wi % grads.length];
+  [...$('bars').children].forEach((b, i) => b.classList.toggle('on', i <= wi));
+  $('slide').innerHTML = `<div class="pop"><div class="label">${s.label}</div><div class="big" id="bigNum">${s.big}</div><div class="text">${s.text}</div></div>`;
+  if (/^[\d,]+$/.test(s.big)) countUp($('bigNum'), parseInt(s.big.replace(/,/g, ''), 10));
+  $('wrapNext').style.visibility = wi === CONFIG.wrapped.length - 1 ? 'visible' : 'hidden';
+}
+function countUp(el, target) {
+  const t0 = performance.now();
+  (function f(now) {
+    const k = Math.min(1, (now - t0) / 1400), v = Math.round(target * (1 - Math.pow(1 - k, 3)));
+    el.textContent = v.toLocaleString('en-US');
+    if (k < 1) requestAnimationFrame(f);
+  })(t0);
+}
+$('story').onclick = e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  if (e.clientX - r.left < r.width / 3) wi = Math.max(0, wi - 1);
+  else wi = Math.min(CONFIG.wrapped.length - 1, wi + 1);
+  renderWrapped();
+};
+onEnter.wrapped = () => { wi = 0; renderWrapped(); };
+
+/* ---------- memory stars ---------- */
+const spots = [[20, 30], [74, 24], [42, 48], [82, 58], [22, 70], [58, 72], [50, 30], [32, 85]];
+CONFIG.memories.forEach((m, i) => {
+  const b = document.createElement('button');
+  b.className = 'mstar';
+  const [x, y] = spots[i % spots.length];
+  b.style.left = x + '%'; b.style.top = y + '%';
+  b.style.animationDelay = (i * .4) + 's';
+  b.setAttribute('aria-label', m.title);
+  b.onclick = () => { $('mTitle').textContent = m.title; $('mText').textContent = m.text; $('modal').classList.add('open'); b.classList.add('seen'); };
+  $('mstars').appendChild(b);
+});
+const sky = $('sky'), sctx = sky.getContext('2d');
+let skyStars = [];
+function sizeSky() {
+  sky.width = innerWidth * devicePixelRatio; sky.height = innerHeight * devicePixelRatio;
+  skyStars = Array.from({ length: 260 }, () => ({ x: Math.random(), y: Math.random(), r: rnd(.3, 1.4), p: rnd(0, 6.28), s: rnd(.5, 2) }));
+}
+sizeSky(); addEventListener('resize', sizeSky);
+(function drawSky(t) {
+  if ($('stars').classList.contains('active')) {
+    sctx.clearRect(0, 0, sky.width, sky.height);
+    for (const s of skyStars) {
+      sctx.globalAlpha = .35 + .65 * Math.abs(Math.sin(s.p + t / 1000 * s.s));
+      sctx.fillStyle = '#fff';
+      sctx.beginPath(); sctx.arc(s.x * sky.width, s.y * sky.height, s.r * devicePixelRatio, 0, 6.29); sctx.fill();
+    }
+  }
+  requestAnimationFrame(drawSky);
+})(0);
+
+/* ---------- messages ---------- */
+$('msgs').innerHTML = CONFIG.messages.map((m, i) => `
+  <div class="msg" style="animation-delay:${i * .12}s">
+    ${m.photo ? `<img src="${m.photo}" alt="">` : ''}
+    ${m.video ? `<video src="${m.video}" controls playsinline></video>` : ''}
+    <p>“${m.text}”</p><div class="from">— ${m.from}</div>
+  </div>`).join('');
+
+/* ---------- cake ---------- */
+for (let i = 0; i < CONFIG.candles; i++) {
+  const c = document.createElement('div');
+  c.className = 'candle'; c.innerHTML = '<div class="flame"></div>';
+  c.onclick = () => blowOut(c);
+  $('candles').appendChild(c);
+}
+let micStream = null;
+function blowOut(c) {
+  if (c.classList.contains('out')) return;
+  c.classList.add('out');
+  const s = document.createElement('div'); s.className = 'smoke'; c.appendChild(s);
+  setTimeout(() => s.remove(), 1700);
+  const lit = document.querySelectorAll('.candle:not(.out)').length;
+  if (lit === 0) {
+    if (micStream) micStream.getTracks().forEach(t => t.stop());
+    $('cakeStatus').textContent = 'Wish made. 💫';
+    $('micBtn').style.display = 'none';
+    burst(innerWidth / 2, innerHeight / 2, 220);
+    setTimeout(() => { $('finaleBtn').style.display = 'inline-block'; }, 1200);
+  }
+}
+$('micBtn').onclick = async () => {
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    const an = ac.createAnalyser(); an.fftSize = 512;
+    ac.createMediaStreamSource(micStream).connect(an);
+    const buf = new Uint8Array(an.fftSize);
+    let hot = 0, cool = 0;
+    $('cakeStatus').textContent = 'Listening… blow!';
+    (function listen() {
+      an.getByteTimeDomainData(buf);
+      let sum = 0; for (const v of buf) { const d = (v - 128) / 128; sum += d * d; }
+      const rms = Math.sqrt(sum / buf.length);
+      hot = rms > 0.16 ? hot + 1 : Math.max(0, hot - 1);      // raise 0.16 if it triggers too easily
+      if (hot > 4 && performance.now() > cool) {
+        const lit = [...document.querySelectorAll('.candle:not(.out)')];
+        lit.sort(() => Math.random() - .5).slice(0, 2).forEach(blowOut);
+        cool = performance.now() + 300;
+      }
+      if (document.querySelectorAll('.candle:not(.out)').length) requestAnimationFrame(listen);
+    })();
+  } catch (e) {
+    $('cakeStatus').textContent = "Couldn't reach the mic. Tap each candle instead.";
+  }
+};
+
+/* =====================================================================
+   THE ROSE BOUQUET — every petal is generated in code
+   ===================================================================== */
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+let blooming = [];   // every piece that unfolds: {g, delay}
+
+function defs(svg) {
+  const d = el('defs', {}, svg);
+  // three slightly different reds so the bouquet looks natural
+  const reds = [['#3d0010', '#9b0f27', '#e0304a'], ['#2e000b', '#82081e', '#c81d3a'], ['#4a0014', '#b0142f', '#f2506a']];
+  reds.forEach(([a, b, c], i) => {
+    const o = el('linearGradient', { id: 'pOut' + i, x1: 0, y1: 1, x2: 0, y2: 0 }, d);
+    el('stop', { offset: 0, 'stop-color': a }, o); el('stop', { offset: .55, 'stop-color': b }, o); el('stop', { offset: 1, 'stop-color': c }, o);
+    const n = el('linearGradient', { id: 'pIn' + i, x1: 0, y1: 1, x2: 0, y2: 0 }, d);
+    el('stop', { offset: 0, 'stop-color': '#1a0005' }, n); el('stop', { offset: .55, 'stop-color': a }, n); el('stop', { offset: 1, 'stop-color': b }, n);
+  });
+  const core = el('radialGradient', { id: 'core' }, d);
+  el('stop', { offset: 0, 'stop-color': '#0d0002' }, core); el('stop', { offset: 1, 'stop-color': '#3d0010', 'stop-opacity': 0 }, core);
+  const leaf = el('linearGradient', { id: 'leafG', x1: 0, y1: 0, x2: 1, y2: 1 }, d);
+  el('stop', { offset: 0, 'stop-color': '#3f8a3a' }, leaf); el('stop', { offset: 1, 'stop-color': '#16441c' }, leaf);
+  const stem = el('linearGradient', { id: 'stemG', x1: 0, y1: 0, x2: 1, y2: 0 }, d);
+  el('stop', { offset: 0, 'stop-color': '#2f6b2c' }, stem); el('stop', { offset: 1, 'stop-color': '#1b4a1d' }, stem);
+  const paper = el('linearGradient', { id: 'paperB', x1: 0, y1: 0, x2: 0, y2: 1 }, d);
+  el('stop', { offset: 0, 'stop-color': '#f6d9df' }, paper); el('stop', { offset: 1, 'stop-color': '#d9a2b0' }, paper);
+  const paperF = el('linearGradient', { id: 'paperF', x1: 0, y1: 0, x2: 1, y2: 1 }, d);
+  el('stop', { offset: 0, 'stop-color': '#fbe7eb' }, paperF); el('stop', { offset: .5, 'stop-color': '#efc3cd' }, paperF); el('stop', { offset: 1, 'stop-color': '#c98a9b' }, paperF);
+  const rib = el('linearGradient', { id: 'ribbon', x1: 0, y1: 0, x2: 1, y2: 1 }, d);
+  el('stop', { offset: 0, 'stop-color': '#fff1c9' }, rib); el('stop', { offset: .5, 'stop-color': '#e9b85c' }, rib); el('stop', { offset: 1, 'stop-color': '#b78330' }, rib);
+  const f = el('filter', { id: 'headShadow', x: '-30%', y: '-30%', width: '160%', height: '160%' }, d);
+  el('feDropShadow', { dx: 0, dy: 3, stdDeviation: 3, 'flood-color': '#000', 'flood-opacity': .45 }, f);
+}
+
+// one petal: base at (0,0), growing "up" to length l, width w
+function petalPath(l, w) {
+  const h = w / 2;
+  return `M0,0 C${h * 1.1},${-l * .15} ${h * 1.25},${-l * .7} ${h * .55},${-l * .96}
+          Q0,${-l * 1.06} ${-h * .55},${-l * .96} C${-h * 1.25},${-l * .7} ${-h * 1.1},${-l * .15} 0,0Z`;
+}
+
+function makeRose(parent, x, y, s, rot, variant, delay) {
+  const head = el('g', { transform: `translate(${x},${y}) rotate(${rot}) scale(1,.84)`, filter: 'url(#headShadow)' }, parent);
+
+  // green sepals peeking out behind the bloom
+  for (let i = 0; i < 5; i++) {
+    const g = el('g', { transform: `rotate(${i * 72 + rnd(-10, 10)})` }, head);
+    const pg = el('g', { transform: 'scale(0.001)' }, g);
+    el('path', { d: `M0,0 Q${s * .14},${-s * .6} 0,${-s * 1.18} Q${-s * .14},${-s * .6} 0,0Z`, fill: '#2d6a2a' }, pg);
+    blooming.push({ g: pg, delay: delay - .3 });
+  }
+
+  // rings of petals, outermost first so inner ones sit on top
+  const rings = [[7, 1.0, 1.0], [6, .86, .92], [6, .70, .84], [5, .54, .76], [4, .40, .70], [3, .27, .62]];
+  rings.forEach(([n, L, W], ri) => {
+    const off = rnd(0, 360), inner = ri >= 3;
+    for (let j = 0; j < n; j++) {
+      const a = off + j * 360 / n + rnd(-8, 8);
+      const l = s * L * rnd(.93, 1.05), w = s * W * rnd(.9, 1.05);
+      const g = el('g', { transform: `rotate(${a})` }, head);
+      const pg = el('g', { transform: 'scale(0.001)' }, g);
+      el('path', { d: petalPath(l, w), fill: `url(#${inner ? 'pIn' : 'pOut'}${variant})`, stroke: 'rgba(60,0,12,.55)', 'stroke-width': .6 }, pg);
+      // the rolled-back petal edge catching the light
+      el('path', { d: `M${-w * .26},${-l * .93} Q0,${-l * 1.03} ${w * .26},${-l * .93}`, fill: 'none',
+        stroke: inner ? 'rgba(255,120,140,.35)' : 'rgba(255,150,165,.5)', 'stroke-width': inner ? .8 : 1.2, 'stroke-linecap': 'round' }, pg);
+      // inner rings open first, outer petals unfold last — like a real bloom
+      blooming.push({ g: pg, delay: delay + (rings.length - 1 - ri) * .22 + rnd(0, .1) });
+    }
+  });
+
+  // tight spiral at the heart of the rose
+  const c = el('g', { transform: 'scale(0.001)' }, head);
+  el('circle', { r: s * .16, fill: 'url(#core)' }, c);
+  let d = '';
+  for (let step = 0; step <= 25; step++) {
+    const t = step / 25;
+    const r = s * (.015 + t * .1), a = t * Math.PI * 4.2;
+    d += (step === 0 ? 'M' : 'L') + (r * Math.cos(a)).toFixed(2) + ',' + (r * Math.sin(a)).toFixed(2);
+  }
+  el('path', { d, fill: 'none', stroke: 'rgba(25,0,5,.75)', 'stroke-width': 1.1, 'stroke-linecap': 'round' }, c);
+  blooming.push({ g: c, delay });
+}
+
+function makeLeaf(parent, x, y, ang, len, delay) {
+  const g = el('g', { transform: `translate(${x},${y}) rotate(${ang})` }, parent);
+  const pg = el('g', { transform: 'scale(0.001)' }, g);
+  el('path', { d: `M0,0 C${len * .3},${-len * .38} ${len * .75},${-len * .3} ${len},0 C${len * .75},${len * .3} ${len * .3},${len * .38} 0,0Z`,
+    fill: 'url(#leafG)', stroke: '#123a15', 'stroke-width': .6 }, pg);
+  el('path', { d: `M0,0 Q${len * .5},${-len * .04} ${len * .95},0`, fill: 'none', stroke: 'rgba(160,220,140,.45)', 'stroke-width': .8 }, pg);
+  for (let i = 1; i < 5; i++) { // veins
+    const px = len * i / 5.5;
+    el('path', { d: `M${px},0 L${px + len * .12},${-len * .14} M${px},0 L${px + len * .12},${len * .14}`, stroke: 'rgba(160,220,140,.25)', 'stroke-width': .5 }, pg);
+  }
+  blooming.push({ g: pg, delay });
+}
+
+function buildBouquet() {
+  const svg = $('bouquetSvg');
+  svg.innerHTML = ''; svg.classList.remove('grow', 'sway'); blooming = [];
+  defs(svg);
+  const tie = [200, 415];
+
+  // back wrapping paper (behind the flowers)
+  const back = el('g', { class: 'fill' }, svg);
+  el('path', { d: 'M200,440 L30,175 Q110,120 200,148 Q290,120 370,175 Z', fill: 'url(#paperB)' }, back);
+  el('path', { d: 'M200,440 L118,150 M200,440 L282,150', stroke: 'rgba(255,255,255,.35)', 'stroke-width': 1.2, fill: 'none' }, back);
+
+  // where each rose head sits: [x, y, size]
+  const heads = [[200, 150, 40], [140, 178, 38], [260, 178, 38], [92, 232, 36], [308, 232, 36],
+                 [170, 228, 41], [232, 226, 41], [130, 282, 37], [270, 282, 37]];
+
+  // stems grow up from the bottom
+  const stems = el('g', {}, svg);
+  heads.forEach(([x, y]) => {
+    const bx = 200 + (x - 200) * .25, tx = 200 + (x - 200) * .1;
+    el('path', { d: `M${bx},548 L${tx},${tie[1]} Q${x * .55 + 90},${(y + tie[1]) / 2 + 10} ${x},${y + 10}`,
+      class: 'stem', pathLength: 1, fill: 'none', stroke: 'url(#stemG)', 'stroke-width': 4, 'stroke-linecap': 'round' }, stems);
+  });
+
+  // leaves
+  const leaves = el('g', {}, svg);
+  [[118, 300, 205, 50], [282, 300, -25, 50], [80, 262, 222, 44], [320, 262, -42, 44],
+   [152, 330, 160, 40], [248, 330, 20, 40], [60, 210, 200, 38], [340, 210, -20, 38]]
+    .forEach(([x, y, a, l], i) => makeLeaf(leaves, x, y, a, l, 1.1 + i * .08));
+
+  // baby's breath — tiny white flowers between the roses
+  const breath = el('g', { class: 'fill' }, svg);
+  for (let i = 0; i < 46; i++) {
+    const a = rnd(Math.PI * 1.05, Math.PI * 1.95), r = rnd(118, 168);
+    const x = 200 + Math.cos(a) * r, y = 268 + Math.sin(a) * r * .95;
+    el('path', { d: `M${x},${y} L${200 + (x - 200) * .3},380`, stroke: 'rgba(150,190,140,.35)', 'stroke-width': .6 }, breath);
+    for (let k = 0; k < 4; k++) el('circle', { cx: x + rnd(-5, 5), cy: y + rnd(-5, 5), r: rnd(1.2, 2.4), fill: '#fffaf6', opacity: rnd(.75, 1) }, breath);
+  }
+
+  // roses, drawn back to front
+  const roses = el('g', {}, svg);
+  heads.map((h, i) => ({ h, i })).sort((a, b) => a.h[1] - b.h[1])
+    .forEach(({ h: [x, y, s], i }) => makeRose(roses, x, y, s, rnd(0, 360), i % 3, 1.9 + i * .14));
+
+  // front wrapping paper (in front of the stems)
+  const front = el('g', { class: 'fill' }, svg);
+  el('path', { d: 'M200,525 L92,312 Q150,338 200,330 Q250,338 308,312 Z', fill: 'url(#paperF)' }, front);
+  el('path', { d: 'M200,525 L150,334 M200,525 L250,334', stroke: 'rgba(255,255,255,.45)', 'stroke-width': 1.2, fill: 'none' }, front);
+  el('path', { d: 'M92,312 Q150,338 200,330 Q250,338 308,312', stroke: 'rgba(255,255,255,.6)', 'stroke-width': 1.5, fill: 'none' }, front);
+
+  // satin ribbon bow
+  const bow = el('g', { class: 'fill', transform: `translate(${tie[0]},${tie[1]})` }, svg);
+  el('path', { d: 'M0,0 C-30,-28 -58,-8 -44,10 C-34,22 -12,10 0,0Z', fill: 'url(#ribbon)' }, bow);
+  el('path', { d: 'M0,0 C30,-28 58,-8 44,10 C34,22 12,10 0,0Z', fill: 'url(#ribbon)' }, bow);
+  el('path', { d: 'M-3,4 Q-14,40 -26,70 L-15,66 L-9,74 Q0,40 3,6Z', fill: 'url(#ribbon)' }, bow);
+  el('path', { d: 'M3,4 Q16,38 30,66 L19,63 L14,72 Q4,40 -1,6Z', fill: 'url(#ribbon)' }, bow);
+  el('ellipse', { cx: 0, cy: 2, rx: 8, ry: 7, fill: '#d9a347' }, bow);
+
+  requestAnimationFrame(() => requestAnimationFrame(() => svg.classList.add('grow')));
+  animateBloom();
+}
+
+function animateBloom() {
+  const t0 = performance.now();
+  const easeOutBack = k => { const c = 1.5; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+  (function frame(now) {
+    const t = (now - t0) / 1000; let done = true;
+    for (const p of blooming) {
+      let k = (t - p.delay) / 1.3;
+      if (k < 1) done = false;
+      k = Math.max(0, Math.min(1, k));
+      p.g.setAttribute('transform', `scale(${Math.max(.001, easeOutBack(k)).toFixed(4)})`);
+    }
+    if (!done) requestAnimationFrame(frame); else bloomDone();
+  })(t0);
+}
+
+function bloomDone() {
+  $('bouquetSvg').classList.add('sway');
+  const L = $('letter');
+  L.innerHTML = `<h2>${CONFIG.letterTitle}</h2>` + CONFIG.letter.map(p => `<p>${p}</p>`).join('') +
+    `<p class="sig">— ${CONFIG.from}</p><button class="btn ghost" onclick="L_replay()">Watch them bloom again 🌹</button>`;
+  setTimeout(() => L.classList.add('show'), 300);
+  petalsFalling = true;
+}
+function L_replay() { $('letter').classList.remove('show'); buildBouquet(); }
+onEnter.bouquet = buildBouquet;
+
+/* ---------- confetti + falling petals (shared canvas) ---------- */
+const fx = $('fx'), fctx = fx.getContext('2d');
+let parts = [], petalsFalling = false;
+function sizeFx() { fx.width = innerWidth; fx.height = innerHeight; }
+sizeFx(); addEventListener('resize', sizeFx);
+function burst(x, y, n) {
+  const cols = ['#ff6b8a', '#f3c77b', '#ffffff', '#d81e45', '#ffb3c6', '#9be7ff'];
+  for (let i = 0; i < n; i++) {
+    const a = rnd(0, 6.28), v = rnd(4, 11);
+    parts.push({ type: 'c', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4, r: rnd(0, 6.28), vr: rnd(-.3, .3),
+      w: rnd(5, 9), h: rnd(8, 14), col: cols[i % cols.length], life: 1 });
+  }
+}
+(function fxLoop() {
+  fctx.clearRect(0, 0, fx.width, fx.height);
+  if (petalsFalling && Math.random() < .06 && parts.filter(p => p.type === 'p').length < 26)
+    parts.push({ type: 'p', x: rnd(0, fx.width), y: -20, vx: rnd(-.4, .4), vy: rnd(.6, 1.4), r: rnd(0, 6.28), vr: rnd(-.03, .03), s: rnd(6, 11), sw: rnd(0, 6.28), life: 1 });
+  parts = parts.filter(p => p.life > 0 && p.y < fx.height + 40);
+  for (const p of parts) {
+    fctx.save(); fctx.translate(p.x, p.y); fctx.rotate(p.r);
+    if (p.type === 'c') {
+      p.vy += .25; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life -= .006;
+      fctx.globalAlpha = Math.max(0, p.life); fctx.fillStyle = p.col; fctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2)));
+    } else {
+      p.sw += .03; p.x += p.vx + Math.sin(p.sw) * .6; p.y += p.vy; p.r += p.vr;
+      const g = fctx.createLinearGradient(0, -p.s, 0, p.s); g.addColorStop(0, '#e0304a'); g.addColorStop(1, '#6a0018');
+      fctx.fillStyle = g; fctx.globalAlpha = .85;
+      fctx.beginPath(); fctx.ellipse(0, 0, p.s * .65, p.s, 0, 0, 6.29); fctx.fill();
+    }
+    fctx.restore();
+  }
+  requestAnimationFrame(fxLoop);
+})();
+
+/* dev shortcut: open with ?scene=bouquet (or cake, stars…) to jump straight there */
+const jump = new URLSearchParams(location.search).get('scene');
+if (jump && $(jump)) go(jump);

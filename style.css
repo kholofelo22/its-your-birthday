@@ -1,0 +1,117 @@
+
+:root{
+  --bg:#0e0a12; --ink:#f7eef2; --muted:#bba8b4;
+  --rose:#d81e45; --rose2:#ff6b8a; --gold:#f3c77b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:700}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+
+/* ---------- scenes ---------- */
+.scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:28px 16px;text-align:center;opacity:0;visibility:hidden;
+  transition:opacity .9s ease,visibility 0s .9s;overflow-y:auto;
+  background:radial-gradient(ellipse at 50% 0%,#2a1424 0%,var(--bg) 60%)}
+.scene.active{opacity:1;visibility:visible;transition:opacity .9s ease}
+.scene.scroll{justify-content:flex-start}
+
+.btn{appearance:none;border:0;cursor:pointer;font:600 15px Poppins,sans-serif;color:#fff;
+  padding:14px 26px;border-radius:999px;margin-top:22px;
+  background:linear-gradient(135deg,var(--rose),#ff7a59);box-shadow:0 8px 30px rgba(216,30,69,.35);
+  transition:transform .2s}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.25);box-shadow:none}
+.muted{color:var(--muted)}
+
+/* ---------- gate ---------- */
+#gate .lock{font-size:46px;margin-bottom:12px}
+#gate input{margin-top:20px;width:min(320px,100%);padding:14px 18px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:var(--ink);
+  font:16px Poppins,sans-serif;text-align:center;outline:none}
+#gate .hint{margin-top:12px;font-size:14px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+/* ---------- intro ---------- */
+#intro h1{font-size:clamp(40px,11vw,86px);line-height:1.05}
+#intro .name{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(46px,13vw,104px);
+  background:linear-gradient(90deg,var(--rose2),var(--gold),var(--rose2));background-size:200%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200%}}
+#typed{max-width:520px;margin-top:18px;min-height:3em;font-size:17px}
+
+/* ---------- wrapped ---------- */
+.story{position:relative;width:min(420px,100%);height:min(78vh,700px);border-radius:26px;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;padding:40px 28px;transition:background .6s;
+  user-select:none;cursor:pointer;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.bars{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:5px}
+.bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3)}
+.bars i.on{background:#fff}
+.story .label{font-size:15px;text-transform:uppercase;letter-spacing:.12em;opacity:.85}
+.story .big{font-family:'Playfair Display',serif;font-size:clamp(42px,12vw,64px);line-height:1.1;margin:18px 0}
+.story .text{font-size:17px;opacity:.95}
+.story .tap{position:absolute;bottom:16px;left:0;right:0;font-size:12px;opacity:.6}
+.pop{animation:pop .6s ease}
+@keyframes pop{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ---------- memory stars ---------- */
+#sky{position:absolute;inset:0;width:100%;height:100%}
+#stars .head{position:absolute;top:28px;left:16px;right:16px;z-index:2}
+#stars .foot{position:absolute;bottom:28px;left:0;right:0;z-index:2}
+.mstar{position:absolute;z-index:2;width:22px;height:22px;margin:-11px;border:0;border-radius:50%;cursor:pointer;
+  background:radial-gradient(circle,#fff 0 25%,#ffd9e2 45%,transparent 70%);
+  box-shadow:0 0 18px 6px rgba(255,190,210,.55);animation:pulse 2.4s ease-in-out infinite}
+.mstar.seen{box-shadow:0 0 10px 3px rgba(243,199,123,.6);background:radial-gradient(circle,#fff 0 25%,var(--gold) 50%,transparent 72%)}
+@keyframes pulse{50%{transform:scale(1.35)}}
+.modal{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:16px;
+  background:rgba(8,5,10,.6);backdrop-filter:blur(6px)}
+.modal.open{display:flex}
+.card{max-width:420px;width:100%;background:#1c1220;border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:28px;animation:pop .4s}
+.card h3{font-size:24px;margin-bottom:10px}
+
+/* ---------- messages ---------- */
+.msgs{width:min(900px,100%);display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:24px;text-align:left}
+.msg{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:18px;animation:pop .6s both}
+.msg img,.msg video{width:100%;border-radius:12px;margin-bottom:12px;display:block}
+.msg p{font-size:15px;line-height:1.55}
+.msg .from{margin-top:12px;color:var(--gold);font-weight:600;font-size:14px}
+
+/* ---------- cake ---------- */
+.cake{position:relative;width:300px;height:250px;margin-top:26px}
+.plate{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:300px;height:22px;border-radius:50%;
+  background:radial-gradient(ellipse,#fff 0 55%,#cfc6cc 75%)}
+.tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px}
+.t1{bottom:12px;width:250px;height:84px;background:linear-gradient(#f9c9d6,#e392a8)}
+.t2{bottom:92px;width:190px;height:66px;
+  background:radial-gradient(circle at 10px 0,var(--rose2) 9px,transparent 10px) repeat-x top/20px 18px,linear-gradient(#fff4f7,#f3c3cf)}
+.t1::before{content:"";position:absolute;inset:0;border-radius:14px;
+  background:radial-gradient(circle at 12px 0,#fff 10px,transparent 11px) repeat-x top/24px 20px}
+.candles{position:absolute;left:0;right:0;bottom:158px;display:flex;justify-content:center;gap:20px;z-index:2}
+.candle{position:relative;width:12px;height:50px;border-radius:3px;cursor:pointer;
+  background:repeating-linear-gradient(45deg,#fff 0 6px,#ff8fab 6px 12px)}
+.candle::before{content:"";position:absolute;left:5px;top:-6px;width:2px;height:7px;background:#3a2a20}
+.flame{position:absolute;left:50%;bottom:100%;width:14px;height:26px;margin:0 0 5px -7px;transform-origin:50% 100%;
+  border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  background:radial-gradient(ellipse at 50% 72%,#fff 0 18%,#ffe07a 38%,#ff8a1f 72%,transparent 74%);
+  box-shadow:0 0 20px 7px rgba(255,170,60,.5);animation:flick .13s infinite alternate;transition:opacity .3s,transform .3s}
+@keyframes flick{to{transform:scaleY(1.08) skewX(2deg)}}
+.candle.out .flame{opacity:0;transform:scale(.2);animation:none}
+.smoke{position:absolute;left:50%;bottom:100%;width:8px;height:8px;margin-left:-4px;border-radius:50%;
+  background:rgba(220,220,230,.6);filter:blur(3px);animation:smoke 1.6s ease-out forwards}
+@keyframes smoke{to{transform:translate(8px,-70px) scale(3);opacity:0}}
+#cakeStatus{margin-top:14px;min-height:1.5em}
+
+/* ---------- bouquet ---------- */
+#bouquetSvg{width:min(92vw,440px);height:auto;flex-shrink:0;transform-origin:50% 100%}
+#bouquetSvg.sway{animation:sway 6s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(.8deg)}}
+.stem{stroke-dasharray:1;stroke-dashoffset:1}
+.grow .stem{transition:stroke-dashoffset 1.8s ease;stroke-dashoffset:0}
+.fill{opacity:0;transition:opacity 1.5s ease 1.4s}
+.grow .fill{opacity:1}
+.letter{max-width:560px;margin:10px auto 0;opacity:0;transform:translateY(20px);transition:all 1.4s ease;padding-bottom:40px}
+.letter.show{opacity:1;transform:none}
+.letter h2{font-size:clamp(28px,7vw,40px);margin-bottom:14px}
+.letter p{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;line-height:1.75;margin-bottom:14px;color:#f2e4ea}
+.letter .sig{color:var(--gold);font-style:normal;font-family:Poppins,sans-serif;font-weight:600;margin-top:20px}
