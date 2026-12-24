@@ -13,9 +13,30 @@
 </head>
 <body>
 <canvas id="fx"></canvas>
+<button id="musicToggle" class="music-toggle" type="button" aria-label="Unmute music" title="Music">♪</button>
+
+<!-- 0. Locked birthday countdown (preview=1 bypasses this) -->
+<section id="countdown" class="scene active">
+  <div class="countdown-stars" aria-hidden="true"></div>
+  <p class="countdown-kicker">A little something is waiting</p>
+  <h1>Something is waiting for you…</h1>
+  <div class="countdown-clock" aria-label="Countdown to your birthday">
+    <div><strong id="countDays">00</strong><span>days</span></div>
+    <div><strong id="countHours">00</strong><span>hours</span></div>
+    <div><strong id="countMinutes">00</strong><span>minutes</span></div>
+    <div><strong id="countSeconds">00</strong><span>seconds</span></div>
+  </div>
+  <p id="countdownDate" class="muted"></p>
+</section>
+
+<!-- Cinematic text opening; tap to skip -->
+<section id="opening" class="scene opening-scene" aria-live="polite">
+  <div id="openingText" class="opening-text"></div>
+  <button id="skipOpening" class="opening-skip" type="button">Tap to continue</button>
+</section>
 
 <!-- 1. Password gate -->
-<section id="gate" class="scene active">
+<section id="gate" class="scene">
   <div class="lock">🔒</div>
   <h2>Open up and see what i have for you.</h2>
   <p class="muted" style="margin-top:8px">Prove it's you.</p>
@@ -88,15 +109,26 @@
   </div>
   <button class="btn" id="micBtn">🎤 Let me hear you blow</button>
   <p id="cakeStatus" class="muted">No mic? Tap each candle.</p>
-  <button class="btn" id="finaleBtn" style="display:none" onclick="go('bouquet')">One more thing… 🌹</button>
+<button class="btn" id="finaleBtn" style="display:none" onclick="go('fireworks')">One more thing… 🌹</button>
 </section>
 
-<!-- 7. Bouquet finale -->
+<!-- 7. Fireworks -->
+<section id="fireworks" class="scene fireworks-scene">
+  <canvas id="fireworksCanvas" aria-label="Fireworks in the night sky"></canvas>
+  <div class="fireworks-message" id="fireworksName" aria-live="polite"></div>
+  <button class="btn fireworks-continue" id="fireworksContinue" type="button" onclick="go('bouquet')" hidden>Continue to your flowers</button>
+  <p class="fireworks-hint" id="fireworksHint">Tap anywhere to launch your own firework</p>
+</section>
+
+<!-- 8. Bouquet finale -->
 <section id="bouquet" class="scene scroll">
   <svg id="bouquetSvg" viewBox="0 0 400 560" aria-label="A bouquet of red roses"></svg>
+  <div id="bouquet3d" class="bouquet-3d" aria-label="Interactive 3D rose bouquet" hidden></div>
   <div class="letter" id="letter"></div>
 </section>
 
+<script src="audio-engine.js"></script>
+<script src="fireworks.js"></script>
 <script src="script.js"></script>
 </body>
 

@@ -1,10 +1,18 @@
 const CONFIG = {
   name: "Akani",
   from: "Bra Kholo",
-  password: "uncle faouzi",                       
+  password: "uncle faouzi",
   hint: "Your favourite icecream store🍦🍨",
-  song: "",                                   
+  song: "",
   intro: "Today a little corner of the internet belongs to you. I built every pixel of it myself.",
+  unlockAt: "2026-12-26T00:00:00+02:00", // Update to her birthday midnight in Africa/Johannesburg.
+  opening: ["Somebody made something for you…", "It took a while.", "Happy birthday, {name}."],
+  musicTracks: [
+    "audio/drive-me-crazy.m4a",
+    "audio/little-fears.m4a",
+    "audio/bonnie-clyde.m4a",
+    "audio/five-roses.m4a"
+  ],
 
   wrapped: [
     { label: "Your 2026, Special Wrapped", big: "✨", text: "A year in review. Starring you!!!🫵🏿🫵🏿" },
@@ -42,9 +50,30 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 
 /* ---------- scene switching ---------- */
 const onEnter = {};
+let transitionToken = 0;
 function go(id) {
-  document.querySelectorAll('.scene').forEach(s => s.classList.toggle('active', s.id === id));
+  const target = $(id);
+  if (!target) return;
+  const previous = document.querySelector('.scene.active');
+  if (previous === target) return;
+  transitionToken += 1;
+  const token = transitionToken;
+  document.querySelectorAll('.scene').forEach(s => {
+    s.classList.remove('transition-iris', 'transition-soft');
+    s.classList.toggle('active', s === target);
+  });
+  if (previous && previous.id === 'fireworks' && id !== 'fireworks' && window.FireworksScene) window.FireworksScene.stop();
   if (onEnter[id]) onEnter[id]();
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  requestAnimationFrame(() => {
+    if (token !== transitionToken || !target.classList.contains('active')) return;
+    const cinematic = ['gate', 'wrapped', 'stars', 'gallery', 'cake', 'fireworks', 'bouquet'].includes(id);
+    target.classList.add(cinematic ? 'transition-iris' : 'transition-soft');
+    const cls = cinematic ? 'transition-iris' : 'transition-soft';
+    target.addEventListener('animationend', () => {
+      if (token === transitionToken) target.classList.remove(cls);
+    }, { once: true });
+  });
 }
 
 /* ---------- gate ---------- */
@@ -69,67 +98,99 @@ onEnter.intro = () => {
   (function type() { if (i <= CONFIG.intro.length) { t.textContent = CONFIG.intro.slice(0, i++); setTimeout(type, 38); } })();
 };
 
-const SONGS = [
-  "DRIVE ME CRAZY.mp3",
-  "6lack pretty Little Fears Ft J Cole verse Lyrical Video.mp4",
-  "25K - 24' Bonnie & Clyde (Official Audio) ft. Mikhale Jones.mp4",
-  "Loatinover Pounds - 5 Roses (Official Audio).mp4"
-];
-
-let current = 0;
-const player = new Audio(SONGS[current]);
-player.preload = "auto"
-player.volume = 0.6;
-
-// When a song ends, start the next one
-let fadeInterval = null;
-
-function fadeVolume(target, duration = 2000) {
-  clearInterval(fadeInterval);
-  const steps = 40;
-  const stepTime = duration / steps;
-  const volStep = (target - player.volume) / steps;
-
-fadeInterval = setInterval(() => {
-    const nextVol = player.volume + volStep;
-    if ((volStep > 0 && nextVol >= target) || (volStep < 0 && nextVol <= target)) {
-      player.volume = target;
-      clearInterval(fadeInterval);
-      if (target === 0) player.pause();
-    } else {
-      player.volume = Math.max(0, Math.min(1, nextVol));
-    }
-  }, stepTime);
+/* ---------- countdown + cinematic opening ---------- */
+let openingToken = 0, openingTimers = [], countdownTimer = null;
+function beginOpening() {
+  openingToken += 1;
+  const token = openingToken, node = $('openingText');
+  openingTimers.forEach(clearTimeout); openingTimers = [];
+  node.textContent = ''; node.classList.remove('visible');
+  if (window.AudioEngine && window.AudioEngine.preload) window.AudioEngine.preload(SONGS);
+  preloadBouquet3D();
+  const lines = (CONFIG.opening || []).map(line => String(line).replaceAll('{name}', CONFIG.name));
+  let index = 0;
+  function nextLine() {
+    if (token !== openingToken) return;
+    if (index >= lines.length) { go('gate'); return; }
+    node.textContent = lines[index++];
+    requestAnimationFrame(() => node.classList.add('visible'));
+    openingTimers.push(setTimeout(() => {
+      node.classList.remove('visible');
+      openingTimers.push(setTimeout(nextLine, 450));
+    }, 1850));
+  }
+  nextLine();
 }
-
-
-player.addEventListener("ended", () => {
-  current = (current + 1) % SONGS.length; // back to song 1 after the last
-  player.src = SONGS[current];
-  player.play();
+function skipOpening() {
+  openingToken += 1;
+  openingTimers.forEach(clearTimeout); openingTimers = [];
+  go('gate');
+}
+$('skipOpening').onclick = skipOpening;
+$('opening').addEventListener('pointerdown', e => {
+  if (e.target !== $('skipOpening')) skipOpening();
 });
+onEnter.opening = beginOpening;
 
-// Browsers only allow sound after a tap, so start on her first tap
+function startCountdownOrPreview() {
+  const params = new URLSearchParams(location.search);
+  const jump = params.get('scene');
+  const preview = params.get('preview') === '1';
+  const unlock = Date.parse(CONFIG.unlockAt);
+  const zone = 'Africa/Johannesburg';
+  if (Number.isFinite(unlock)) {
+    $('countdownDate').textContent = new Intl.DateTimeFormat('en-ZA', {
+      timeZone: zone, dateStyle: 'long', timeStyle: 'short'
+    }).format(new Date(unlock)) + ' · South Africa time';
+  }
+  if (preview || !Number.isFinite(unlock) || Date.now() >= unlock) {
+    if (countdownTimer) clearInterval(countdownTimer);
+    if (jump && $(jump)) go(jump);
+    else go('opening');
+    return;
+  }
+  go('countdown');
+  function tick() {
+    const remaining = Math.max(0, unlock - Date.now());
+    const days = Math.floor(remaining / 86400000);
+    const hours = Math.floor(remaining % 86400000 / 3600000);
+    const minutes = Math.floor(remaining % 3600000 / 60000);
+    const seconds = Math.floor(remaining % 60000 / 1000);
+    $('countDays').textContent = String(days).padStart(2, '0');
+    $('countHours').textContent = String(hours).padStart(2, '0');
+    $('countMinutes').textContent = String(minutes).padStart(2, '0');
+    $('countSeconds').textContent = String(seconds).padStart(2, '0');
+    if (!remaining) {
+      clearInterval(countdownTimer); countdownTimer = null;
+      burst(innerWidth / 2, innerHeight / 2, 90);
+      if (jump && $(jump)) go(jump); else go('opening');
+    }
+  }
+  tick(); countdownTimer = setInterval(tick, 1000);
+}
+
+const SONGS = CONFIG.musicTracks;
+
 function startMusic() {
-  if (player.paused) {
-    player.volume = 0;
-    player.play().then(() => {
-      fadeVolume(0.6, 1500);
-    }).catch(() => {});
-  }
+  if (window.AudioEngine && !window.AudioEngine.isStarted) window.AudioEngine.start(SONGS);
 }
-
-// Browsers only allow sound after a tap, so start on her first tap
-document.addEventListener("pointerdown", startMusic, { once: true });
-
-// Use this in your music toggle button
+function syncMusicButton() {
+  const button = $('musicToggle');
+  const muted = !window.AudioEngine || !window.AudioEngine.isStarted || window.AudioEngine.isMuted;
+  button.setAttribute('aria-pressed', String(!muted));
+  button.setAttribute('aria-label', muted ? 'Unmute music' : 'Mute music');
+  button.textContent = muted ? '♪' : '♫';
+}
 function toggleMusic() {
-  if (player.paused) {
-    startMusic();
-  } else {
-    fadeVolume(0, 800); // 0.8-second smooth fade out before pausing
-  }
+  if (!window.AudioEngine) return;
+  if (!window.AudioEngine.isStarted) window.AudioEngine.start(SONGS);
+  else window.AudioEngine.toggle();
+  syncMusicButton();
 }
+$('musicToggle').onclick = toggleMusic;
+document.addEventListener('pointerdown', event => {
+  if ($('opening').classList.contains('active') && !event.target.closest('#musicToggle')) { startMusic(); syncMusicButton(); }
+}, { passive: true, capture: true });
 
 
 /* ---------- wrapped ---------- */
@@ -194,7 +255,7 @@ sizeSky(); addEventListener('resize', sizeSky);
   if ($('stars').classList.contains('active')) {
     sctx.clearRect(0, 0, sky.width, sky.height);
     for (const s of skyStars) {
-      sctx.globalAlpha = .35 + .65 * Math.abs(Math.sin(s.p + t / 1000 * s.s));
+      sctx.globalAlpha = Math.min(1, .32 + .56 * Math.abs(Math.sin(s.p + t / 1000 * s.s)) + (Number(window.audioLevel) || 0) * .2);
       sctx.fillStyle = '#fff';
       sctx.beginPath(); sctx.arc(s.x * sky.width, s.y * sky.height, s.r * devicePixelRatio, 0, 6.29); sctx.fill();
     }
@@ -493,8 +554,36 @@ function bloomDone() {
   setTimeout(() => L.classList.add('show'), 300);
   petalsFalling = true;
 }
-function L_replay() { $('letter').classList.remove('show'); buildBouquet(); }
-onEnter.bouquet = buildBouquet;
+let bouquet3DPromise = null;
+function preloadBouquet3D() {
+  if (window.Bouquet3D) return Promise.resolve(window.Bouquet3D);
+  if (!bouquet3DPromise) {
+    bouquet3DPromise = import('./bouquet3d.js').then(() => window.Bouquet3D || null).catch(error => {
+      console.warn('Local Three.js bouquet could not load; keeping the SVG bouquet.', error);
+      return null;
+    });
+  }
+  return bouquet3DPromise;
+}
+function mountBouquet3D() {
+  const container = $('bouquet3d'), svg = $('bouquetSvg');
+  if (!window.Bouquet3D) return false;
+  container.hidden = false;
+  const mounted = window.Bouquet3D.mount(container, svg);
+  if (!mounted) { container.hidden = true; svg.style.display = ''; return false; }
+  svg.classList.add('fallback-hidden');
+  return true;
+}
+function enterBouquet() {
+  $('letter').classList.remove('show');
+  buildBouquet();
+  preloadBouquet3D().then(module => {
+    if (module && $('bouquet').classList.contains('active')) mountBouquet3D();
+  });
+}
+function L_replay() { $('letter').classList.remove('show'); buildBouquet(); mountBouquet3D(); }
+onEnter.bouquet = enterBouquet;
+onEnter.fireworks = () => { if (window.FireworksScene) window.FireworksScene.start(CONFIG.name); };
 
 /* ---------- confetti + falling petals (shared canvas) ---------- */
 const fx = $('fx'), fctx = fx.getContext('2d');
@@ -503,14 +592,17 @@ function sizeFx() { fx.width = innerWidth; fx.height = innerHeight; }
 sizeFx(); addEventListener('resize', sizeFx);
 function burst(x, y, n) {
   const cols = ['#ff6b8a', '#f3c77b', '#ffffff', '#d81e45', '#ffb3c6', '#9be7ff'];
+  n = Math.min(n, Math.max(0, 700 - parts.length));
+  const beatScale = 1 + (Number(window.bass) || 0) * .24;
   for (let i = 0; i < n; i++) {
-    const a = rnd(0, 6.28), v = rnd(4, 11);
+    const a = rnd(0, 6.28), v = rnd(4, 11) * beatScale;
     parts.push({ type: 'c', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4, r: rnd(0, 6.28), vr: rnd(-.3, .3),
       w: rnd(5, 9), h: rnd(8, 14), col: cols[i % cols.length], life: 1 });
   }
 }
 (function fxLoop() {
   fctx.clearRect(0, 0, fx.width, fx.height);
+  const beatScale = 1 + (Number(window.bass) || 0) * .24;
   if (petalsFalling && Math.random() < .06 && parts.filter(p => p.type === 'p').length < 26)
     parts.push({ type: 'p', x: rnd(0, fx.width), y: -20, vx: rnd(-.4, .4), vy: rnd(.6, 1.4), r: rnd(0, 6.28), vr: rnd(-.03, .03), s: rnd(6, 11), sw: rnd(0, 6.28), life: 1 });
   parts = parts.filter(p => p.life > 0 && p.y < fx.height + 40);
@@ -518,7 +610,8 @@ function burst(x, y, n) {
     fctx.save(); fctx.translate(p.x, p.y); fctx.rotate(p.r);
     if (p.type === 'c') {
       p.vy += .25; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life -= .006;
-      fctx.globalAlpha = Math.max(0, p.life); fctx.fillStyle = p.col; fctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2)));
+      fctx.globalAlpha = Math.min(1, Math.max(0, p.life) * (0.9 + (Number(window.audioLevel) || 0) * .1));
+      fctx.fillStyle = p.col; fctx.fillRect(-p.w * beatScale / 2, -p.h * beatScale / 2, p.w * beatScale, p.h * beatScale * Math.abs(Math.cos(p.r * 2)));
     } else {
       p.sw += .03; p.x += p.vx + Math.sin(p.sw) * .6; p.y += p.vy; p.r += p.vr;
       const g = fctx.createLinearGradient(0, -p.s, 0, p.s); g.addColorStop(0, '#e0304a'); g.addColorStop(1, '#6a0018');
@@ -530,6 +623,5 @@ function burst(x, y, n) {
   requestAnimationFrame(fxLoop);
 })();
 
-/* dev shortcut: open with ?scene=bouquet (or cake, stars…) to jump straight there */
-const jump = new URLSearchParams(location.search).get('scene');
-if (jump && $(jump)) go(jump);
+/* Countdown is the default landing scene. ?preview=1 bypasses it; ?scene=… remains available for testing. */
+startCountdownOrPreview();
