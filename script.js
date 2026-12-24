@@ -5,7 +5,7 @@ const CONFIG = {
   hint: "Your favourite icecream store🍦🍨",
   song: "",
   intro: "Today a little corner of the internet belongs to you. I built every pixel of it myself.",
-  unlockAt: "2026-12-26T00:00:00+02:00", // Update to her birthday midnight in Africa/Johannesburg.
+  unlockAt: "2026-12-23T00:00:00+02:00", // Update to her birthday midnight in Africa/Johannesburg.
   opening: ["Somebody made something for you…", "It took a while.", "Happy birthday, {name}."],
   musicTracks: [
     "audio/drive-me-crazy.m4a",
