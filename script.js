@@ -72,7 +72,8 @@ onEnter.intro = () => {
 const SONGS = [
   "DRIVE ME CRAZY.mp3",
   "6lack pretty Little Fears Ft J Cole verse Lyrical Video.mp4",
-  "25K - 24' Bonnie & Clyde (Official Audio) ft. Mikhale Jones.mp4"
+  "25K - 24' Bonnie & Clyde (Official Audio) ft. Mikhale Jones.mp4",
+  "Loatinover Pounds - 5 Roses (Official Audio).mp4"
 ];
 
 let current = 0;
