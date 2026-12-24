@@ -106,7 +106,6 @@ function beginOpening() {
   openingTimers.forEach(clearTimeout); openingTimers = [];
   node.textContent = ''; node.classList.remove('visible');
   if (window.AudioEngine && window.AudioEngine.preload) window.AudioEngine.preload(SONGS);
-  preloadBouquet3D();
   const lines = (CONFIG.opening || []).map(line => String(line).replaceAll('{name}', CONFIG.name));
   let index = 0;
   function nextLine() {
@@ -554,34 +553,11 @@ function bloomDone() {
   setTimeout(() => L.classList.add('show'), 300);
   petalsFalling = true;
 }
-let bouquet3DPromise = null;
-function preloadBouquet3D() {
-  if (window.Bouquet3D) return Promise.resolve(window.Bouquet3D);
-  if (!bouquet3DPromise) {
-    bouquet3DPromise = import('./bouquet3d.js').then(() => window.Bouquet3D || null).catch(error => {
-      console.warn('Local Three.js bouquet could not load; keeping the SVG bouquet.', error);
-      return null;
-    });
-  }
-  return bouquet3DPromise;
-}
-function mountBouquet3D() {
-  const container = $('bouquet3d'), svg = $('bouquetSvg');
-  if (!window.Bouquet3D) return false;
-  container.hidden = false;
-  const mounted = window.Bouquet3D.mount(container, svg);
-  if (!mounted) { container.hidden = true; svg.style.display = ''; return false; }
-  svg.classList.add('fallback-hidden');
-  return true;
-}
 function enterBouquet() {
   $('letter').classList.remove('show');
   buildBouquet();
-  preloadBouquet3D().then(module => {
-    if (module && $('bouquet').classList.contains('active')) mountBouquet3D();
-  });
 }
-function L_replay() { $('letter').classList.remove('show'); buildBouquet(); mountBouquet3D(); }
+function L_replay() { $('letter').classList.remove('show'); buildBouquet(); }
 onEnter.bouquet = enterBouquet;
 onEnter.fireworks = () => { if (window.FireworksScene) window.FireworksScene.start(CONFIG.name); };
 

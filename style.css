@@ -167,12 +167,6 @@ h1,h2,h3{font-family:'Playfair Display',serif;font-weight:700}
 .fireworks-continue{position:absolute;bottom:58px;z-index:3}
 .fireworks-continue[hidden]{display:none}
 
-/* ---------- local Three.js bouquet ---------- */
-.bouquet-3d{width:min(94vw,560px);height:clamp(300px,54vh,580px);flex:0 0 auto;border-radius:26px;overflow:hidden;touch-action:none;background:radial-gradient(ellipse at 50% 58%,rgba(91,22,49,.28),transparent 68%)}
-.bouquet-3d[hidden]{display:none}
-.bouquet-3d canvas{display:block;width:100%;height:100%;outline:none}
-#bouquetSvg.fallback-hidden{display:none}
-
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .scene{transition:opacity .22s ease,visibility 0s .22s!important}
@@ -185,5 +179,4 @@ h1,h2,h3{font-family:'Playfair Display',serif;font-weight:700}
   .countdown-clock span{font-size:9px}
   .music-toggle{right:12px;top:12px;width:42px;height:42px}
   .opening-skip{bottom:14px;right:12px}
-  .bouquet-3d{height:48vh;min-height:290px}
 }
