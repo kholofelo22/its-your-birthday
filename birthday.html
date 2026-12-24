@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Happy Birthday</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,20 +47,33 @@
   <canvas id="sky"></canvas>
   <div class="head"><h2>Every star is a memory</h2><p class="muted" style="margin-top:6px">Tap the glowing ones.</p></div>
   <div id="mstars"></div>
-  <div class="foot"><button class="btn" onclick="go('messages')">Next</button></div>
+  <div class="foot"><button class="btn" onclick="go('gallery')">Next</button></div>
 </section>
 <div class="modal" id="modal" onclick="this.classList.remove('open')">
   <div class="card" onclick="event.stopPropagation()">
+    <img id="modalPhoto" class="modal-photo" alt="" hidden>
     <h3 id="mTitle"></h3><p id="mText" class="muted" style="line-height:1.6"></p>
     <button class="btn ghost" onclick="document.getElementById('modal').classList.remove('open')">Close</button>
   </div>
 </div>
 
-<!-- 5. Messages -->
-<section id="messages" class="scene scroll">
-  <h2 style="margin-top:20px">Some people wanted to say something…</h2>
-  <div class="msgs" id="msgs"></div>
-  <button class="btn" onclick="go('cake')" style="margin-bottom:30px">Next</button>
+<!-- 5. Photo memories gallery -->
+<section id="gallery" class="scene">
+  <h2 class="gallery-title">Little moments, kept close</h2>
+  <div class="gallery-frame" id="galleryFrame" aria-live="polite">
+    <div class="gallery-empty" id="galleryEmpty" hidden>
+      <div class="gallery-placeholder-mark" aria-hidden="true">✧</div>
+      <p>Your photos will be added here soon.</p>
+    </div>
+    <img id="galleryPhoto" class="gallery-photo" alt="" draggable="false" hidden>
+  </div>
+  <p class="gallery-caption" id="galleryCaption"></p>
+  <div class="gallery-dots" id="galleryDots" aria-label="Gallery progress"></div>
+  <div class="gallery-controls">
+    <button class="gallery-arrow" id="galleryPrev" type="button" aria-label="Previous photo">‹</button>
+    <button class="gallery-arrow" id="galleryNext" type="button" aria-label="Next photo">›</button>
+  </div>
+  <button class="btn" id="galleryContinue" type="button" onclick="go('cake')">Continue</button>
 </section>
 
 <!-- 6. Cake -->

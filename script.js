@@ -15,20 +15,16 @@ const CONFIG = {
   ],
 
   memories: [
-    { title: "The day we met", text: "You looked really shy, got to know you and found out you were the opposite." },
-    { title: "That inside joke", text: "Explain it badly, she'll laugh anyway." },
-    { title: "When you had my back", text: "You were by my side on in my lowest, when i was facing COS110, when i was losing faith, i think you are very wise🤞." },
-    { title: "The funniest disaster", text: "Every friendship has one." },
-    { title: "Something I never told you", text: "You are a blessing to my life, my manna from heaven." },
-    { title: "What's next", text: "With a lot planned for next year, i'll be there when you need me." }
+    { title: "The day we met", text: "You looked really shy, got to know you and found out you were the opposite.", photo: "" },
+    { title: "That inside joke", text: "Explain it badly, she'll laugh anyway.", photo: "" },
+    { title: "When you had my back", text: "You were by my side on in my lowest, when i was facing COS110, when i was losing faith, i think you are very wise🤞.", photo: "" },
+    { title: "The funniest disaster", text: "Every friendship has one.", photo: "" },
+    { title: "Something I never told you", text: "You are a blessing to my life, my manna from heaven.", photo: "" },
+    { title: "What's next", text: "With a lot planned for next year, i'll be there when you need me.", photo: "" }
   ],
 
-  messages: [
-    { from: "Mom", text: "Happy birthday, my angel. Proud of you every single day.", photo: "" },
-    { from: "Best friend", text: "Another year of being the funniest person I know.", photo: "" },
-    { from: "Cousin", text: "Have the best day ever — you deserve it.", photo: "" }
-    // photo can be "images/mom.jpg"; add video: "clips/mom.mp4" for video messages
-  ],
+  // Add { photo: "images/filename.jpg", caption: "A little memory" } for each gallery slide.
+  gallery: [],
 
   candles: 5,
 
@@ -73,15 +69,10 @@ onEnter.intro = () => {
   (function type() { if (i <= CONFIG.intro.length) { t.textContent = CONFIG.intro.slice(0, i++); setTimeout(type, 38); } })();
 };
 
-// Put your mp3 files in a "music" folder next to index.html
 const SONGS = [
-    
-  "music/DRIVE ME CRAZY.mp3",
-  "music/6lack pretty Little Fears Ft J Cole verse Lyrical Video.mp4",
-  "music/xiluva.mp4",
-  "music/Loatinover Pounds - 5 Roses (Official Audio).mp4"
-
-  
+  "DRIVE ME CRAZY.mp3",
+  "6lack pretty Little Fears Ft J Cole verse Lyrical Video.mp4",
+  "25K - 24' Bonnie & Clyde (Official Audio) ft. Mikhale Jones.mp4"
 ];
 
 let current = 0;
@@ -181,7 +172,14 @@ CONFIG.memories.forEach((m, i) => {
   b.style.left = x + '%'; b.style.top = y + '%';
   b.style.animationDelay = (i * .4) + 's';
   b.setAttribute('aria-label', m.title);
-  b.onclick = () => { $('mTitle').textContent = m.title; $('mText').textContent = m.text; $('modal').classList.add('open'); b.classList.add('seen'); };
+  b.onclick = () => {
+    $('mTitle').textContent = m.title;
+    $('mText').textContent = m.text;
+    const photo = $('modalPhoto');
+    if (m.photo) { photo.src = m.photo; photo.alt = m.title; photo.hidden = false; }
+    else { photo.removeAttribute('src'); photo.alt = ''; photo.hidden = true; }
+    $('modal').classList.add('open'); b.classList.add('seen');
+  };
   $('mstars').appendChild(b);
 });
 const sky = $('sky'), sctx = sky.getContext('2d');
@@ -203,13 +201,64 @@ sizeSky(); addEventListener('resize', sizeSky);
   requestAnimationFrame(drawSky);
 })(0);
 
-/* ---------- messages ---------- */
-$('msgs').innerHTML = CONFIG.messages.map((m, i) => `
-  <div class="msg" style="animation-delay:${i * .12}s">
-    ${m.photo ? `<img src="${m.photo}" alt="">` : ''}
-    ${m.video ? `<video src="${m.video}" controls playsinline></video>` : ''}
-    <p>“${m.text}”</p><div class="from">— ${m.from}</div>
-  </div>`).join('');
+/* ---------- photo memories gallery ---------- */
+let galleryIndex = 0;
+function renderGallery() {
+  const items = CONFIG.gallery || [];
+  const photo = $('galleryPhoto'), empty = $('galleryEmpty'), caption = $('galleryCaption');
+  const dots = $('galleryDots'), prev = $('galleryPrev'), next = $('galleryNext'), proceed = $('galleryContinue');
+  dots.innerHTML = '';
+  if (!items.length) {
+    photo.hidden = true; photo.removeAttribute('src');
+    empty.hidden = false;
+    caption.textContent = '';
+    prev.disabled = true; next.disabled = true;
+    proceed.textContent = 'Continue'; proceed.hidden = false;
+    return;
+  }
+  galleryIndex = Math.max(0, Math.min(galleryIndex, items.length - 1));
+  const item = items[galleryIndex];
+  empty.hidden = true;
+  photo.classList.add('changing');
+  const showPhoto = () => {
+    photo.src = item.photo;
+    photo.alt = item.caption || `Memory ${galleryIndex + 1}`;
+    photo.hidden = !item.photo;
+    requestAnimationFrame(() => photo.classList.remove('changing'));
+  };
+  if (photo.src && photo.src !== new URL(item.photo, document.baseURI).href) {
+    setTimeout(showPhoto, 160);
+  } else showPhoto();
+  caption.textContent = item.caption || '';
+  items.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button'; dot.className = 'gallery-dot' + (i === galleryIndex ? ' active' : '');
+    dot.setAttribute('aria-label', `Show photo ${i + 1} of ${items.length}`);
+    dot.setAttribute('aria-current', i === galleryIndex ? 'true' : 'false');
+    dot.onclick = () => { galleryIndex = i; renderGallery(); };
+    dots.appendChild(dot);
+  });
+  prev.disabled = galleryIndex === 0;
+  next.disabled = galleryIndex === items.length - 1;
+  proceed.hidden = galleryIndex !== items.length - 1;
+  proceed.textContent = 'Continue';
+}
+function moveGallery(delta) {
+  const count = (CONFIG.gallery || []).length;
+  if (!count) return;
+  galleryIndex = Math.max(0, Math.min(count - 1, galleryIndex + delta));
+  renderGallery();
+}
+$('galleryPrev').onclick = () => moveGallery(-1);
+$('galleryNext').onclick = () => moveGallery(1);
+onEnter.gallery = renderGallery;
+let galleryPointerX = null;
+$('galleryFrame').addEventListener('pointerdown', e => { galleryPointerX = e.clientX; });
+$('galleryFrame').addEventListener('pointerup', e => {
+  if (galleryPointerX === null) return;
+  const delta = e.clientX - galleryPointerX; galleryPointerX = null;
+  if (Math.abs(delta) > 45) moveGallery(delta < 0 ? 1 : -1);
+});
 
 /* ---------- cake ---------- */
 for (let i = 0; i < CONFIG.candles; i++) {
