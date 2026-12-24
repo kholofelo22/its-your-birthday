@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<!-- 1. Password gate -->
+<section id="gate" class="scene active">
+  <div class="lock">🔒</div>
+  <h2>Open up and see what i have for you.</h2>
+  <p class="muted" style="margin-top:8px">Prove it's you.</p>
+  <input id="pw" placeholder="The answer…" autocomplete="off">
+  <p class="hint muted" id="hint"></p>
+  <button class="btn" id="pwBtn">Unlock</button>
+</section>
+
+<!-- 2. Intro -->
+<section id="intro" class="scene">
+  <h1>Happy Birthday</h1>
+  <div class="name" id="herName"></div>
+  <p id="typed" class="muted"></p>
+  <button class="btn" onclick="go('wrapped')">Start ✨</button>
+</section>
+
+<!-- 3. Wrapped -->
+<section id="wrapped" class="scene">
+  <div class="story" id="story">
+    <div class="bars" id="bars"></div>
+    <div id="slide"></div>
+    <div class="tap">tap right for next • left for back</div>
+  </div>
+  <button class="btn" id="wrapNext" style="visibility:hidden" onclick="go('stars')">Continue</button>
+</section>
+
+<!-- 4. Memory stars -->
+<section id="stars" class="scene">
+  <canvas id="sky"></canvas>
+  <div class="head"><h2>Every star is a memory</h2><p class="muted" style="margin-top:6px">Tap the glowing ones.</p></div>
+  <div id="mstars"></div>
+  <div class="foot"><button class="btn" onclick="go('messages')">Next</button></div>
+</section>
+<div class="modal" id="modal" onclick="this.classList.remove('open')">
+  <div class="card" onclick="event.stopPropagation()">
+    <h3 id="mTitle"></h3><p id="mText" class="muted" style="line-height:1.6"></p>
+    <button class="btn ghost" onclick="document.getElementById('modal').classList.remove('open')">Close</button>
+  </div>
+</div>
+
+<!-- 5. Messages -->
+<section id="messages" class="scene scroll">
+  <h2 style="margin-top:20px">Some people wanted to say something…</h2>
+  <div class="msgs" id="msgs"></div>
+  <button class="btn" onclick="go('cake')" style="margin-bottom:30px">Next</button>
+</section>
+
+<!-- 6. Cake -->
+<section id="cake" class="scene">
+  <h2>Make a wish…</h2>
+  <p class="muted" style="margin-top:6px">…then blow out the candles. Yes, actually blow.</p>
+  <div class="cake">
+    <div class="candles" id="candles"></div>
+    <div class="tier t2"></div>
+    <div class="tier t1"></div>
+    <div class="plate"></div>
+  </div>
+  <button class="btn" id="micBtn">🎤 Let me hear you blow</button>
+  <p id="cakeStatus" class="muted">No mic? Tap each candle.</p>
+  <button class="btn" id="finaleBtn" style="display:none" onclick="go('bouquet')">One more thing… 🌹</button>
+</section>
+
+<!-- 7. Bouquet finale -->
+<section id="bouquet" class="scene scroll">
+  <svg id="bouquetSvg" viewBox="0 0 400 560" aria-label="A bouquet of red roses"></svg>
+  <div class="letter" id="letter"></div>
+</section>
+
+<script src="script.js"></script>
+</body>
+
+</html>
