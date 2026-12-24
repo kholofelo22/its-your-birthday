@@ -89,15 +89,18 @@
         speed = Math.sqrt(vx * vx + vy * vy) || 1;
         angle = Math.atan2(vy, vx);
         speed *= random(0.85, 1.08);
+      } else if (shape === 'letter') {
+        angle = random(0, Math.PI * 2);
+        speed = random(3, 13);
       } else {
         angle = random(0, Math.PI * 2);
         speed = shape === 'willow' ? random(radius * 0.52, radius * 0.95) : random(radius * 0.18, radius);
       }
       vx = Math.cos(angle) * speed;
       vy = Math.sin(angle) * speed;
-      var life = shape === 'willow' ? random(1.7, 2.7) : random(0.9, 1.65);
+      var life = shape === 'willow' ? random(1.7, 2.7) : (shape === 'letter' ? random(0.7, 1.15) : random(0.9, 1.65));
       emit(rocket.x, rocket.y, Math.random() < 0.16 ? '#fff8d8' : color,
-        vx, vy, life, random(1.1, 2.3), shape === 'willow' ? 40 : 74);
+        vx, vy, life, random(1.3, 2.3), shape === 'willow' ? 40 : (shape === 'letter' ? 10 : 74));
     }
   }
 
@@ -197,10 +200,15 @@
       return;
     }
     var take = Math.min(points.length, reducedMotion ? 10 : 26);
+    var queueLimit = 36;
+    for (var r = rockets.length - 1; rockets.length + take > queueLimit && r >= 0; r--) {
+      if (!rockets[r].user) rockets.splice(r, 1);
+    }
+    take = Math.min(take, Math.max(0, queueLimit - rockets.length));
     nameStarted = true;
     for (var i = 0; i < take; i++) {
       var point = points[(i * points.length / take) | 0];
-      addRocket(point.x, point.y, { shape: 'peony', color: i % 3 ? '#ffe58c' : '#fff', count: reducedMotion ? 6 : 9, speed: 620 });
+      addRocket(point.x, point.y, { shape: 'letter', color: i % 3 ? '#ffe58c' : '#fff', count: reducedMotion ? 5 : 7, speed: 620 });
     }
     nameRevealAt = performance.now() + (reducedMotion ? 450 : 1550);
   }

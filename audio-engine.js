@@ -22,6 +22,7 @@
   var fadingOut = false;
   var generation = 0;
   var current = null;
+  var liveSegments = [];
   var frameId = null;
   var lastAnalysis = 0;
   var lastBeatAt = 0;
@@ -29,6 +30,7 @@
   var beatCount = 0;
   var lastBeatLevel = 0;
   var fallbackTimer = null;
+  var switchTimer = null;
   var gainAutomation = new WeakMap();
 
   function clamp(value, min, max) {
@@ -145,6 +147,15 @@
     } catch (_) {}
   }
 
+  function stopSegments() {
+    liveSegments.slice().forEach(function (segment) {
+      try { segment.source.onended = null; segment.source.stop(); } catch (_) {}
+      try { segment.source.disconnect(); segment.gain.disconnect(); } catch (_) {}
+    });
+    liveSegments.length = 0;
+    current = null;
+  }
+
   function scheduleNext(segment, runId) {
     if (!active || generation !== runId || !segment || segment.nextScheduled) return;
     segment.nextScheduled = true;
@@ -203,11 +214,14 @@
       };
       source.onended = function () {
         try { source.disconnect(); gain.disconnect(); } catch (_) {}
+        var liveIndex = liveSegments.indexOf(segment);
+        if (liveIndex >= 0) liveSegments.splice(liveIndex, 1);
         if (active && generation === runId && current === segment && !segment.next) {
           current = null;
           startFirstReady(runId, (segment.index + 1) % tracks.length);
         }
       };
+      liveSegments.push(segment);
       source.start(startAt);
       if (fadeIn > 0) setGain(gain, 1, startAt, fadeIn);
       return segment;
@@ -276,18 +290,50 @@
     if (!Array.isArray(trackUrls) || !trackUrls.length) return false;
     var ctx = makeContext();
     if (!ctx) return false;
-    setTracks(trackUrls);
+    if (switchTimer !== null) { window.clearTimeout(switchTimer); switchTimer = null; }
     generation += 1;
+    active = false;
+    stopSegments();
+    setTracks(trackUrls);
     var runId = generation;
     active = true;
     fadingOut = false;
-    current = null;
     muted = false;
     if (fallbackTimer !== null) { window.clearTimeout(fallbackTimer); fallbackTimer = null; }
     setGain(masterGain, 1, ctx.currentTime, 0);
     resumeContext();
     if (frameId === null) frameId = window.requestAnimationFrame(analyze);
     tracks.forEach(function (_, index) { loadTrack(index, runId); });
+    return true;
+  }
+
+  function switchPlaylist(trackUrls) {
+    if (!Array.isArray(trackUrls) || !trackUrls.length) return false;
+    var ctx = makeContext();
+    if (!ctx) return false;
+    if (!active) return start(trackUrls);
+    if (switchTimer !== null) { window.clearTimeout(switchTimer); switchTimer = null; }
+    if (fallbackTimer !== null) { window.clearTimeout(fallbackTimer); fallbackTimer = null; }
+    generation += 1;
+    var runId = generation;
+    active = false;
+    fadingOut = false;
+    if (frameId !== null) window.cancelAnimationFrame(frameId);
+    frameId = null;
+    setTracks(trackUrls);
+    setGain(masterGain, 0, ctx.currentTime, 0.8);
+    resumeContext();
+    switchTimer = window.setTimeout(function () {
+      if (generation !== runId) return;
+      stopSegments();
+      active = true;
+      muted = false;
+      switchTimer = null;
+      setGain(masterGain, 1, context.currentTime, 0);
+      resumeContext();
+      if (frameId === null) frameId = window.requestAnimationFrame(analyze);
+      tracks.forEach(function (_, index) { loadTrack(index, runId); });
+    }, 840);
     return true;
   }
 
@@ -315,7 +361,7 @@
       generation += 1;
       active = false;
       fadingOut = false;
-      current = null;
+      stopSegments();
       if (frameId !== null) window.cancelAnimationFrame(frameId);
       frameId = null;
       fallbackTimer = null;
@@ -325,7 +371,7 @@
     }, FADE_TOGGLE_SECONDS * 1000 + 80);
   }
 
-  var engine = { start: start, preload: preload, toggle: toggle, fadeOut: fadeOut, stop: fadeOut };
+  var engine = { start: start, switchPlaylist: switchPlaylist, preload: preload, toggle: toggle, fadeOut: fadeOut, stop: fadeOut };
   Object.defineProperties(engine, {
     isStarted: { enumerable: true, get: function () { return active; } },
     isMuted: { enumerable: true, get: function () { return muted; } }

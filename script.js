@@ -7,7 +7,8 @@ const CONFIG = {
   intro: "Today a little corner of the internet belongs to you. I built every pixel of it myself.",
   unlockAt: "2026-12-23T00:00:00+02:00", // Update to her birthday midnight in Africa/Johannesburg.
   opening: ["Somebody made something for you…", "It took a while.", "Happy birthday, {name}."],
-  musicTracks: [
+  countdownTracks: [], // Add your countdown audio path here, for example: "audio/countdown.mp3".
+  showTracks: [
     "audio/drive-me-crazy.m4a",
     "audio/little-fears.m4a",
     "audio/bonnie-clyde.m4a",
@@ -105,7 +106,8 @@ function beginOpening() {
   const token = openingToken, node = $('openingText');
   openingTimers.forEach(clearTimeout); openingTimers = [];
   node.textContent = ''; node.classList.remove('visible');
-  if (window.AudioEngine && window.AudioEngine.preload) window.AudioEngine.preload(SONGS);
+  if (window.AudioEngine && window.AudioEngine.isStarted) startPlaylist('show');
+  else if (window.AudioEngine && window.AudioEngine.preload) window.AudioEngine.preload(SHOW_TRACKS);
   const lines = (CONFIG.opening || []).map(line => String(line).replaceAll('{name}', CONFIG.name));
   let index = 0;
   function nextLine() {
@@ -142,6 +144,10 @@ function startCountdownOrPreview() {
       timeZone: zone, dateStyle: 'long', timeStyle: 'short'
     }).format(new Date(unlock)) + ' · South Africa time';
   }
+  const audioHint = $('countdownAudioHint');
+  audioHint.hidden = !COUNTDOWN_TRACKS.length;
+  if (!preview && Number.isFinite(unlock) && Date.now() < unlock && COUNTDOWN_TRACKS.length && window.AudioEngine)
+    window.AudioEngine.preload(COUNTDOWN_TRACKS);
   if (preview || !Number.isFinite(unlock) || Date.now() >= unlock) {
     if (countdownTimer) clearInterval(countdownTimer);
     if (jump && $(jump)) go(jump);
@@ -168,28 +174,24 @@ function startCountdownOrPreview() {
   tick(); countdownTimer = setInterval(tick, 1000);
 }
 
-const SONGS = CONFIG.musicTracks;
-
-function startMusic() {
-  if (window.AudioEngine && !window.AudioEngine.isStarted) window.AudioEngine.start(SONGS);
+const COUNTDOWN_TRACKS = CONFIG.countdownTracks || [];
+const SHOW_TRACKS = CONFIG.showTracks || [];
+let activePlaylist = null;
+function startPlaylist(which) {
+  const playlist = which === 'countdown' ? COUNTDOWN_TRACKS : SHOW_TRACKS;
+  if (!playlist.length || !window.AudioEngine) return false;
+  if (activePlaylist === which && window.AudioEngine.isStarted) return true;
+  const started = window.AudioEngine.isStarted && window.AudioEngine.switchPlaylist ?
+    window.AudioEngine.switchPlaylist(playlist) : window.AudioEngine.start(playlist);
+  if (started) activePlaylist = which;
+  return !!started;
 }
-function syncMusicButton() {
-  const button = $('musicToggle');
-  const muted = !window.AudioEngine || !window.AudioEngine.isStarted || window.AudioEngine.isMuted;
-  button.setAttribute('aria-pressed', String(!muted));
-  button.setAttribute('aria-label', muted ? 'Unmute music' : 'Mute music');
-  button.textContent = muted ? '♪' : '♫';
+function startPlaylistFromGesture() {
+  if ($('countdown').classList.contains('active')) startPlaylist('countdown');
+  else startPlaylist('show');
 }
-function toggleMusic() {
-  if (!window.AudioEngine) return;
-  if (!window.AudioEngine.isStarted) window.AudioEngine.start(SONGS);
-  else window.AudioEngine.toggle();
-  syncMusicButton();
-}
-$('musicToggle').onclick = toggleMusic;
-document.addEventListener('pointerdown', event => {
-  if ($('opening').classList.contains('active') && !event.target.closest('#musicToggle')) { startMusic(); syncMusicButton(); }
-}, { passive: true, capture: true });
+document.addEventListener('pointerdown', startPlaylistFromGesture, { passive: true, capture: true });
+document.addEventListener('keydown', startPlaylistFromGesture, true);
 
 
 /* ---------- wrapped ---------- */

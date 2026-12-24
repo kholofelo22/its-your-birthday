@@ -13,7 +13,6 @@
 </head>
 <body>
 <canvas id="fx"></canvas>
-<button id="musicToggle" class="music-toggle" type="button" aria-label="Unmute music" title="Music">♪</button>
 
 <!-- 0. Locked birthday countdown (preview=1 bypasses this) -->
 <section id="countdown" class="scene active">
@@ -27,6 +26,7 @@
     <div><strong id="countSeconds">00</strong><span>seconds</span></div>
   </div>
   <p id="countdownDate" class="muted"></p>
+  <p id="countdownAudioHint" class="countdown-audio-hint" hidden>Tap anywhere to start the countdown soundtrack</p>
 </section>
 
 <!-- Cinematic text opening; tap to skip -->
