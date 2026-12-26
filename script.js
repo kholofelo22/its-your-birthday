@@ -109,7 +109,7 @@ const CONFIG = {
     "audio/kekele-heke.mp3",
     "audio/xigubu.mp3",
     
-    "audio/ballerz-birthday.mp3",
+    
     "audio/asibe-happy.mp3",
     
     "audio/baby-girl.mp3",
@@ -118,22 +118,25 @@ const CONFIG = {
     "audio/into-ingawe.mp3",
     "audio/jiki-jiki.mp3",
     
-    "audio/kwalula.mp3",
-    "audio/kwenzekile.mp3",
+    
+    
     "audio/xigaza-monday.mp3",
     "audio/make-you-proud.mp3",
+    "audio/bonnie-clyde.m4a",
     "audio/na-birthday.mp3"
     
   ],
   showTracks: [
     "audio/drive-me-crazy.m4a",
     "audio/little-fears.m4a",
-    "audio/bonnie-clyde.m4a",
+    
     "audio/five-roses.m4a",
+    "audio/baby-girl.mp3",
     "audio/shayla.mp3",
     "audio/na-birthday.mp3",
     "audio/kwenzekile.mp3",
     "audio/kwalula.mp3",
+    "audio/ballerz-birthday.mp3",
   ],
 
   // Add { photo: "images/photo.jpg", caption: "..." } or { video: "images/clip.mp4", caption: "..." } per gallery slide.
