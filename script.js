@@ -7,7 +7,21 @@ const CONFIG = {
   intro: "Today a little corner of the internet belongs to you. I built every pixel of it myself.",
   unlockAt: "2026-12-29T00:00:00+02:00", // Update to her birthday midnight in Africa/Johannesburg.
   opening: ["Somebody made something for you…", "It took a while.", "Happy birthday, {name}."],
-  countdownTracks: [], // Add your countdown audio path here, for example: "audio/countdown.mp3".
+  countdownTracks: [
+    "audio/asibe-happy.mp3",
+    "audio/xigubu.mp3",
+    "audio/baby-girl.mp3",
+    "audio/shayla.mp3",
+    "audio/ballerz-birthday.mp3",
+    "audio/into-ingawe.mp3",
+    "audio/jiki-jiki.mp3",
+    "audio/kekele-heke.mp3",
+    "audio/kwalula.mp3",
+    "audio/kwenzekile.mp3",
+    "audio/make-you-proud.mp3",
+    "audio/na-birthday.mp3",
+    "audio/xigaza-monday.mp3"
+  ],
   showTracks: [
     "audio/drive-me-crazy.m4a",
     "audio/little-fears.m4a",
@@ -107,7 +121,6 @@ function beginOpening() {
   openingTimers.forEach(clearTimeout); openingTimers = [];
   node.textContent = ''; node.classList.remove('visible');
   if (window.AudioEngine && window.AudioEngine.isStarted) startPlaylist('show');
-  else if (window.AudioEngine && window.AudioEngine.preload) window.AudioEngine.preload(SHOW_TRACKS);
   const lines = (CONFIG.opening || []).map(line => String(line).replaceAll('{name}', CONFIG.name));
   let index = 0;
   function nextLine() {
@@ -146,8 +159,6 @@ function startCountdownOrPreview() {
   }
   const audioHint = $('countdownAudioHint');
   audioHint.hidden = !COUNTDOWN_TRACKS.length;
-  if (!preview && Number.isFinite(unlock) && Date.now() < unlock && COUNTDOWN_TRACKS.length && window.AudioEngine)
-    window.AudioEngine.preload(COUNTDOWN_TRACKS);
   if (preview || !Number.isFinite(unlock) || Date.now() >= unlock) {
     if (countdownTimer) clearInterval(countdownTimer);
     if (jump && $(jump)) go(jump);

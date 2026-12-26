@@ -113,7 +113,9 @@
       .catch(function () { return null; })
       .then(function (buffer) {
         loading[index] = null;
-        if (active && generation === runId && !current && buffer) startFirstReady(runId, 0);
+        rawData[index] = null;
+        rawLoading[index] = null;
+        if (active && generation === runId && !current && buffer) startFirstReady(runId, index);
         return buffer;
       });
     return loading[index];
@@ -216,6 +218,11 @@
         try { source.disconnect(); gain.disconnect(); } catch (_) {}
         var liveIndex = liveSegments.indexOf(segment);
         if (liveIndex >= 0) liveSegments.splice(liveIndex, 1);
+        if (!liveSegments.some(function (live) { return live.index === segment.index; })) {
+          buffers[segment.index] = null;
+          rawData[segment.index] = null;
+          rawLoading[segment.index] = null;
+        }
         if (active && generation === runId && current === segment && !segment.next) {
           current = null;
           startFirstReady(runId, (segment.index + 1) % tracks.length);
@@ -303,7 +310,7 @@
     setGain(masterGain, 1, ctx.currentTime, 0);
     resumeContext();
     if (frameId === null) frameId = window.requestAnimationFrame(analyze);
-    tracks.forEach(function (_, index) { loadTrack(index, runId); });
+    loadTrack(0, runId);
     return true;
   }
 
@@ -332,7 +339,7 @@
       setGain(masterGain, 1, context.currentTime, 0);
       resumeContext();
       if (frameId === null) frameId = window.requestAnimationFrame(analyze);
-      tracks.forEach(function (_, index) { loadTrack(index, runId); });
+      loadTrack(0, runId);
     }, 840);
     return true;
   }
@@ -340,7 +347,7 @@
   function preload(trackUrls) {
     if (!Array.isArray(trackUrls) || !trackUrls.length) return Promise.resolve([]);
     setTracks(trackUrls);
-    return Promise.all(tracks.map(function (_, index) { return fetchBytes(index); }));
+    return fetchBytes(0).then(function (data) { return data ? [data] : []; });
   }
 
   function toggle() {
