@@ -2,17 +2,17 @@ const CONFIG = {
   name: "Akani",
   password: "uncle faouzi",
   song: "",
-  unlockAt: "2026-12-24T00:00:00+02:00", // Update to her birthday midnight in Africa/Johannesburg.
+  unlockAt: "2026-12-29T00:00:00+02:00", // Update to her birthday midnight in Africa/Johannesburg.
   // Edit CONFIG.text below to personalize all visitor-facing wording, grouped by screen.
   text: {
     page: { title: "Happy Birthday", language: "en" },
     countdown: {
       kicker: "Ke tlala ka wena thata, ko iretse something nyana",
       title: "Specially made for wena…",
-      ariaLabel: "Took me a lot of time mar it was definately worth it",
+      ariaLabel: "It took me a lot of time, mara it was definitely worth it.",
       units: { days: "days", hours: "hours", minutes: "minutes", seconds: "seconds" },
       audio: {
-        start: "Tap anywhere onyako utlwella music nyana during countdown",
+        start: "Tap anywhere, onyako utlwella music nyana during the countdown.",
         loading: "Loading the first song…",
         startError: "Music could not start. Try tapping again or use another browser.",
         playing: "Keo dlalla sefela today, ka drop ka 12",
@@ -20,11 +20,11 @@ const CONFIG = {
       }
     },
     opening: {
-      lines: ["", "You gonna love this"],
-      skipButton: ""
+      lines: ["Somebody made something for you…", "It took a while.", "You're going to love this."],
+      skipButton: "Skip"
     },
     gate: {
-      heading: "Open up and see what i have for you.",
+      heading: "Open up and see what I have for you.",
       subheading: "Prove it's you.",
       placeholder: "The answer…",
       hint: "Your favourite icecream store🍦🍨",
@@ -32,18 +32,18 @@ const CONFIG = {
     },
     intro: {
       heading: "Happy Birthday",
-      body: "xi tekile nkari wa mina, i hope you'll notice my effort, it was wirth every second, especially xitsonga",
+      body: "Xi tekile nkari wa mina. I hope you notice the effort. It was worth every second, especially the Xitsonga.",
       startButton: "Start 🫵🏿"
     },
     wrapped: {
       tapInstruction: "tap right for next • left for back",
       continueButton: "Continue",
       slides: [
-        { label: "Your 2026, Special Wrapped", big: "😭😭", text: "A year in review. Starring you!!!🫵🏿🫵🏿" },
+        { label: "Your 2026, Special Wrapped", big: "😭😭", text: "A year in review, starring you!!!🫵🏿🫵🏿" },
         { label: "Times you made me laugh", big: "1,284", text: "Comedian." },
         { label: "Top word of your year", big: "'Bitch'", text: "It's stuck in my head now." },
         { label: "Moment of the year", big: "The night just after HypeNation", text: "I just wanted the conversation to go on and on and on..." },
-        { label: "Your personality type", big: "Very Talkative", text: "Rare. Iconic. Dramatic. Mabalabala" }
+        { label: "Your personality type", big: "Very Talkative", text: "Rare. Iconic. Dramatic. Mabalabala." }
       ]
     },
     stars: {
@@ -51,10 +51,10 @@ const CONFIG = {
       instruction: "Tap the glowing ones.",
       nextButton: "Next",
       memories: [
-        { title: "The day we met", text: "You looked really shy, got to know you and found out you were the opposite.", photo: "" },
-        { title: "When you had my back", text: "You were by my side on in my lowest, when i was facing COS110, when i was losing faith, i think you are very wise🤞.", photo: "" },
-        { title: "Something I never told you", text: "You are a blessing to my life, my manna from heaven.", photo: "" },
-        { title: "What's next", text: "With a lot planned for next year, i'll be there when you need me.", photo: "" }
+        { title: "The day we met", text: "You looked really shy. Then I got to know you and found out you were the complete opposite.", photo: "" },
+        { title: "When you had my back", text: "You were by my side at my lowest, when I was facing COS110 and losing faith. You're wiser than you know🤞.", photo: "" },
+        { title: "Something I never told you", text: "You are a blessing in my life, my manna from heaven.", photo: "" },
+        { title: "What's next", text: "There's a lot planned for next year, and I'll be there whenever you need me.", photo: "" }
       ]
     },
     modal: { closeButton: "Close" },
@@ -74,7 +74,7 @@ const CONFIG = {
     },
     cake: {
       heading: "Make a wish…",
-      instruction: "…then hunga makhandlela. Yes, actually blow!!!",
+      instruction: "…then hunga makhandlela. Yes, actually blow!",
       micButton: "🎤 Let me hear you blow",
       initialStatus: "No mic? Tap each candle.",
       wishMadeStatus: "Wish made. 💫",
@@ -85,21 +85,21 @@ const CONFIG = {
     fireworks: {
       canvasLabel: "Fireworks in the night sky",
       continueButton: "Continue to your flowers",
-      hint: "Youll see a firework if you tap anywhere on the screen"
+      hint: "Tap anywhere on the screen to launch a firework."
     },
     bouquet: {
       ariaLabel: "A bouquet of red roses",
       letterTitle: "These are for you.",
       letter: [
-        "You asked me once to code you a rose. I didn't want to give you just one.",
-        "If you want roses next time, you can stare in the mirror. U sasekile, Ndzi themba kuri Xikwembu xi ta ku nyiketa many more years.",
-        "Just know hore i really appreciate you being in my life, youre special and i dont wanna lose you.",
-        "My intentions for befriending you were for something else, but instead i got something better.",
-        "This might sound a bit weird marr your birthday really means a lot to me kaore if it wasnt for this day i wouldnt have such a special gem in my life.",
-        "A special soul that i feel obliged to protect and cherish.",
-        "God must have really took his time ka wena.",
-        "loko a hetile ku ku vumba, a ri wena u masterpiece, then he sent you as a gift to me, a gift worth more that any mineral in this world.",
-        "Happy birthday. Thank you for being exactly who you are, you are deeply appreciated, ko rata thata❤️."
+        "You once asked me to code you a rose. I didn't want to give you just one.",
+        "Next time you want roses, just look in the mirror. U sasekile. ndzi themba leswaku Xikwembu xi ta ku nyika many more years.",
+        "Just know hore I really appreciate you being in my life. You're special, and I don't want to lose you.",
+        "I first befriended you for something else, but I ended up with something better.",
+        "This might sound a bit weird, mara your birthday really means a lot to me, kaore without this day I wouldn't have such a special gem in my life.",
+        "A special soul I feel called to protect and cherish.",
+        "God must have really taken His time ka wena.",
+        "Loko a hetile ku ku vumba, a vona leswaku u masterpiece, then He sent you to me as a gift worth more than any mineral in this world.",
+        "Happy birthday. Thank you for being exactly who you are. You are deeply appreciated, ko rata thata❤️."
       ],
       signature: "Bra Kholo",
       replayButton: "Watch them bloom again 🌹"
@@ -452,7 +452,8 @@ function renderGallery() {
     empty.hidden = false;
     caption.textContent = '';
     prev.disabled = true; next.disabled = true;
-    proceed.textContent = CONFIG.text.gallery.continueButton; proceed.hidden = false;
+      proceed.textContent = CONFIG.text.gallery.continueButton; proceed.hidden = false;
+    caption.hidden = true;
     return;
   }
   galleryIndex = Math.max(0, Math.min(galleryIndex, items.length - 1));
@@ -466,6 +467,8 @@ function renderGallery() {
       photo.hidden = true; photo.removeAttribute('src'); photo.alt = '';
       video.hidden = !media.src;
       video.controls = true; video.playsInline = true; video.preload = 'metadata';
+      video.setAttribute('playsinline', ''); video.setAttribute('webkit-playsinline', '');
+      video.defaultMuted = false; video.muted = false;
       video.setAttribute('aria-label', media.caption ? formatText(CONFIG.text.gallery.videoLabel, { caption: media.caption }) : formatText(CONFIG.text.gallery.videoNumberLabel, { index: galleryIndex + 1 }));
       if (media.poster) video.poster = media.poster; else video.removeAttribute('poster');
       if (media.src && video.getAttribute('src') !== media.src) {
@@ -485,6 +488,7 @@ function renderGallery() {
   const nextSource = media.src ? new URL(media.src, document.baseURI).href : '';
   if (visibleSource && visibleSource !== nextSource) setTimeout(showMedia, 160); else showMedia();
   caption.textContent = media.caption;
+  caption.hidden = !media.caption;
   items.forEach((_, i) => {
     const dot = document.createElement('button');
     dot.type = 'button'; dot.className = 'gallery-dot' + (i === galleryIndex ? ' active' : '');
