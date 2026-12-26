@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Happy Birthday</title>
+<title data-copy="page.title"></title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,39 +17,39 @@
 <!-- 0. Locked birthday countdown (preview=1 bypasses this) -->
 <section id="countdown" class="scene active">
   <div class="countdown-stars" aria-hidden="true"></div>
-  <p class="countdown-kicker">A little something is waiting</p>
-  <h1>Something is waiting for you…</h1>
-  <div class="countdown-clock" aria-label="Countdown to your birthday">
-    <div><strong id="countDays">00</strong><span>days</span></div>
-    <div><strong id="countHours">00</strong><span>hours</span></div>
-    <div><strong id="countMinutes">00</strong><span>minutes</span></div>
-    <div><strong id="countSeconds">00</strong><span>seconds</span></div>
+  <p class="countdown-kicker" data-copy="countdown.kicker"></p>
+  <h1 data-copy="countdown.title"></h1>
+  <div class="countdown-clock" data-copy-aria-label="countdown.ariaLabel">
+    <div><strong id="countDays">00</strong><span data-copy="countdown.units.days"></span></div>
+    <div><strong id="countHours">00</strong><span data-copy="countdown.units.hours"></span></div>
+    <div><strong id="countMinutes">00</strong><span data-copy="countdown.units.minutes"></span></div>
+    <div><strong id="countSeconds">00</strong><span data-copy="countdown.units.seconds"></span></div>
   </div>
-  <p id="countdownAudioHint" class="countdown-audio-hint" aria-live="polite" hidden>Tap anywhere to start the countdown soundtrack</p>
+  <p id="countdownAudioHint" class="countdown-audio-hint" aria-live="polite" hidden></p>
 </section>
 
 <!-- Cinematic text opening; tap to skip -->
 <section id="opening" class="scene opening-scene" aria-live="polite">
   <div id="openingText" class="opening-text"></div>
-  <button id="skipOpening" class="opening-skip" type="button">Tap to continue</button>
+  <button id="skipOpening" class="opening-skip" type="button" data-copy="opening.skipButton"></button>
 </section>
 
 <!-- 1. Password gate -->
 <section id="gate" class="scene">
-  <div class="lock">🔒</div>
-  <h2>Open up and see what i have for you.</h2>
-  <p class="muted" style="margin-top:8px">Prove it's you.</p>
-  <input id="pw" placeholder="The answer…" autocomplete="off">
+  <div class="lock" aria-hidden="true">🔒</div>
+  <h2 data-copy="gate.heading"></h2>
+  <p class="muted" style="margin-top:8px" data-copy="gate.subheading"></p>
+  <input id="pw" data-copy-placeholder="gate.placeholder" autocomplete="off">
   <p class="hint muted" id="hint"></p>
-  <button class="btn" id="pwBtn">Unlock</button>
+  <button class="btn" id="pwBtn" data-copy="gate.unlockButton"></button>
 </section>
 
 <!-- 2. Intro -->
 <section id="intro" class="scene">
-  <h1>Happy Birthday</h1>
+  <h1 data-copy="intro.heading"></h1>
   <div class="name" id="herName"></div>
   <p id="typed" class="muted"></p>
-  <button class="btn" onclick="go('wrapped')">Start ✨</button>
+  <button class="btn" onclick="go('wrapped')" data-copy="intro.startButton"></button>
 </section>
 
 <!-- 3. Wrapped -->
@@ -57,78 +57,78 @@
   <div class="story" id="story">
     <div class="bars" id="bars"></div>
     <div id="slide"></div>
-    <div class="tap">tap right for next • left for back</div>
+    <div class="tap" data-copy="wrapped.tapInstruction"></div>
   </div>
-  <button class="btn" id="wrapNext" style="visibility:hidden" onclick="go('stars')">Continue</button>
+  <button class="btn" id="wrapNext" style="visibility:hidden" onclick="go('stars')" data-copy="wrapped.continueButton"></button>
 </section>
 
 <!-- 4. Memory stars -->
 <section id="stars" class="scene">
   <canvas id="sky"></canvas>
-  <div class="head"><h2>Every star is a memory</h2><p class="muted" style="margin-top:6px">Tap the glowing ones.</p></div>
+  <div class="head"><h2 data-copy="stars.heading"></h2><p class="muted" style="margin-top:6px" data-copy="stars.instruction"></p></div>
   <div id="mstars"></div>
-  <div class="foot"><button class="btn" onclick="go('gallery')">Next</button></div>
+  <div class="foot"><button class="btn" onclick="go('gallery')" data-copy="stars.nextButton"></button></div>
 </section>
 <div class="modal" id="modal" onclick="this.classList.remove('open')">
   <div class="card" onclick="event.stopPropagation()">
     <img id="modalPhoto" class="modal-photo" alt="" hidden>
     <h3 id="mTitle"></h3><p id="mText" class="muted" style="line-height:1.6"></p>
-    <button class="btn ghost" onclick="document.getElementById('modal').classList.remove('open')">Close</button>
+    <button class="btn ghost" onclick="document.getElementById('modal').classList.remove('open')" data-copy="modal.closeButton"></button>
   </div>
 </div>
 
 <!-- 5. Photo and video memories gallery -->
 <section id="gallery" class="scene">
-  <h2 class="gallery-title">Little moments, kept close</h2>
+  <h2 class="gallery-title" data-copy="gallery.heading"></h2>
   <div class="gallery-frame" id="galleryFrame" aria-live="polite">
     <div class="gallery-empty" id="galleryEmpty" hidden>
       <div class="gallery-placeholder-mark" aria-hidden="true">✧</div>
-      <p>Your photos and videos will be added here soon.</p>
+      <p data-copy="gallery.emptyMessage"></p>
     </div>
     <img id="galleryPhoto" class="gallery-photo" alt="" draggable="false" hidden>
     <video id="galleryVideo" class="gallery-video" controls playsinline preload="metadata" hidden></video>
   </div>
   <p class="gallery-caption" id="galleryCaption"></p>
-  <div class="gallery-dots" id="galleryDots" aria-label="Gallery progress"></div>
+  <div class="gallery-dots" id="galleryDots" data-copy-aria-label="gallery.progressLabel"></div>
   <div class="gallery-controls">
-    <button class="gallery-arrow" id="galleryPrev" type="button" aria-label="Previous memory">‹</button>
-    <button class="gallery-arrow" id="galleryNext" type="button" aria-label="Next memory">›</button>
+    <button class="gallery-arrow" id="galleryPrev" type="button" data-copy-aria-label="gallery.previousLabel" data-copy="gallery.previousArrow"></button>
+    <button class="gallery-arrow" id="galleryNext" type="button" data-copy-aria-label="gallery.nextLabel" data-copy="gallery.nextArrow"></button>
   </div>
-  <button class="btn" id="galleryContinue" type="button" onclick="go('cake')">Continue</button>
+  <button class="btn" id="galleryContinue" type="button" onclick="go('cake')" data-copy="gallery.continueButton"></button>
 </section>
 
 <!-- 6. Cake -->
 <section id="cake" class="scene">
-  <h2>Make a wish…</h2>
-  <p class="muted" style="margin-top:6px">…then blow out the candles. Yes, actually blow.</p>
+  <h2 data-copy="cake.heading"></h2>
+  <p class="muted" style="margin-top:6px" data-copy="cake.instruction"></p>
   <div class="cake">
     <div class="candles" id="candles"></div>
     <div class="tier t2"></div>
     <div class="tier t1"></div>
     <div class="plate"></div>
   </div>
-  <button class="btn" id="micBtn">🎤 Let me hear you blow</button>
-  <p id="cakeStatus" class="muted">No mic? Tap each candle.</p>
-<button class="btn" id="finaleBtn" style="display:none" onclick="go('fireworks')">One more thing… 🌹</button>
+  <button class="btn" id="micBtn" data-copy="cake.micButton"></button>
+  <p id="cakeStatus" class="muted" data-copy="cake.initialStatus"></p>
+  <button class="btn" id="finaleBtn" style="display:none" onclick="go('fireworks')" data-copy="cake.finaleButton"></button>
 </section>
 
 <!-- 7. Fireworks -->
 <section id="fireworks" class="scene fireworks-scene">
-  <canvas id="fireworksCanvas" aria-label="Fireworks in the night sky"></canvas>
+  <canvas id="fireworksCanvas" data-copy-aria-label="fireworks.canvasLabel"></canvas>
   <div class="fireworks-message" id="fireworksName" aria-live="polite"></div>
-  <button class="btn fireworks-continue" id="fireworksContinue" type="button" onclick="go('bouquet')" hidden>Continue to your flowers</button>
-  <p class="fireworks-hint" id="fireworksHint">Tap anywhere to launch your own firework</p>
+  <button class="btn fireworks-continue" id="fireworksContinue" type="button" onclick="go('bouquet')" hidden data-copy="fireworks.continueButton"></button>
+  <p class="fireworks-hint" id="fireworksHint" data-copy="fireworks.hint"></p>
 </section>
 
 <!-- 8. Bouquet finale -->
 <section id="bouquet" class="scene scroll">
-  <svg id="bouquetSvg" viewBox="0 0 400 560" aria-label="A bouquet of red roses"></svg>
+  <svg id="bouquetSvg" viewBox="0 0 400 560" data-copy-aria-label="bouquet.ariaLabel"></svg>
   <div class="letter" id="letter"></div>
 </section>
 
 <script src="audio-engine.js"></script>
 <script src="fireworks.js"></script>
-<script src="script.js?v=202612262158"></script>
+<script src="script.js?v=202612262218"></script>
 </body>
 
 </html>

@@ -1,12 +1,106 @@
 const CONFIG = {
   name: "Akani",
-  from: "Bra Kholo",
   password: "uncle faouzi",
-  hint: "Your favourite icecream store🍦🍨",
   song: "",
-  intro: "Today a little corner of the internet belongs to you. I built every pixel of it myself.",
   unlockAt: "2026-12-24T00:00:00+02:00", // Update to her birthday midnight in Africa/Johannesburg.
-  opening: ["xi tekile nkari wa mina, i hope you'll notice my effort", "Tap anywhere"],
+  // Edit CONFIG.text below to personalize all visitor-facing wording, grouped by screen.
+  text: {
+    page: { title: "Happy Birthday", language: "en" },
+    countdown: {
+      kicker: "A little something is waiting",
+      title: "Something is waiting for you…",
+      ariaLabel: "Countdown to your birthday",
+      units: { days: "days", hours: "hours", minutes: "minutes", seconds: "seconds" },
+      audio: {
+        start: "Tap anywhere to start the countdown soundtrack",
+        loading: "Loading the first song…",
+        startError: "Music could not start. Try tapping again or use another browser.",
+        playing: "Countdown soundtrack is playing",
+        loadError: "The soundtrack could not load. Check your connection, then tap again."
+      }
+    },
+    opening: {
+      lines: ["xi tekile nkari wa mina, i hope you'll notice my effort", "Tap anywhere"],
+      skipButton: "Tap to continue"
+    },
+    gate: {
+      heading: "Open up and see what i have for you.",
+      subheading: "Prove it's you.",
+      placeholder: "The answer…",
+      hint: "Your favourite icecream store🍦🍨",
+      unlockButton: "Unlock"
+    },
+    intro: {
+      heading: "Happy Birthday",
+      body: "Today a little corner of the internet belongs to you. I built every pixel of it myself.",
+      startButton: "Start ✨"
+    },
+    wrapped: {
+      tapInstruction: "tap right for next • left for back",
+      continueButton: "Continue",
+      slides: [
+        { label: "Your 2026, Special Wrapped", big: "✨", text: "A year in review. Starring you!!!🫵🏿🫵🏿" },
+        { label: "Times you made me laugh", big: "1,284", text: "Comedian." },
+        { label: "Top word of your year", big: "'Bitch'", text: "It's stuck in my head now." },
+        { label: "Moment of the year", big: "The night just after HypeNation", text: "I just wanted the conversation to go on and on and on..." },
+        { label: "Your personality type", big: "Very Talkative", text: "Rare. Iconic. Dramatic. Mabalabala" }
+      ]
+    },
+    stars: {
+      heading: "Every star is a memory",
+      instruction: "Tap the glowing ones.",
+      nextButton: "Next",
+      memories: [
+        { title: "The day we met", text: "You looked really shy, got to know you and found out you were the opposite.", photo: "" },
+        { title: "That inside joke", text: "Explain it badly, she'll laugh anyway.", photo: "" },
+        { title: "When you had my back", text: "You were by my side on in my lowest, when i was facing COS110, when i was losing faith, i think you are very wise🤞.", photo: "" },
+        { title: "The funniest disaster", text: "Every friendship has one.", photo: "" },
+        { title: "Something I never told you", text: "You are a blessing to my life, my manna from heaven.", photo: "" },
+        { title: "What's next", text: "With a lot planned for next year, i'll be there when you need me.", photo: "" }
+      ]
+    },
+    modal: { closeButton: "Close" },
+    gallery: {
+      heading: "Little moments, kept close",
+      emptyMessage: "Your photos and videos will be added here soon.",
+      progressLabel: "Gallery progress",
+      previousLabel: "Previous memory",
+      nextLabel: "Next memory",
+      previousArrow: "‹",
+      nextArrow: "›",
+      continueButton: "Continue",
+      memoryFallback: "Memory {index}",
+      videoLabel: "Gallery video: {caption}",
+      videoNumberLabel: "Gallery video {index}",
+      dotLabel: "Show memory {index} of {total}"
+    },
+    cake: {
+      heading: "Make a wish…",
+      instruction: "…then blow out the candles. Yes, actually blow.",
+      micButton: "🎤 Let me hear you blow",
+      initialStatus: "No mic? Tap each candle.",
+      wishMadeStatus: "Wish made. 💫",
+      listeningStatus: "Listening… blow!",
+      micErrorStatus: "Couldn't reach the mic. Tap each candle instead.",
+      finaleButton: "One more thing… 🌹"
+    },
+    fireworks: {
+      canvasLabel: "Fireworks in the night sky",
+      continueButton: "Continue to your flowers",
+      hint: "Tap anywhere to launch your own firework"
+    },
+    bouquet: {
+      ariaLabel: "A bouquet of red roses",
+      letterTitle: "These are for you.",
+      letter: [
+        "You asked me once to code you a rose. I didn't want to give you just one.",
+        "If next time you want roses, you can stare in the mirror. Real roses fade. These won't.",
+        "Happy birthday. Thank you for being exactly who you are, you are deeply appreciated❤️."
+      ],
+      signature: "Bra Kholo",
+      replayButton: "Watch them bloom again 🌹"
+    }
+  },
   countdownTracks: [
     "audio/ballerz-birthday.mp3",
     "audio/asibe-happy.mp3",
@@ -30,23 +124,6 @@ const CONFIG = {
     "audio/five-roses.m4a"
   ],
 
-  wrapped: [
-    { label: "Your 2026, Special Wrapped", big: "✨", text: "A year in review. Starring you!!!🫵🏿🫵🏿" },
-    { label: "Times you made me laugh", big: "1,284", text: "Comedian." },
-    { label: "Top word of your year", big: "'Bitch'", text: "It's stuck in my head now." },
-    { label: "Moment of the year", big: "The night just after HypeNation", text: "I just wanted the conversation to go on and on and on..." },
-    { label: "Your personality type", big: "Very Talkative", text: "Rare. Iconic. Dramatic. Mabalabala" }
-  ],
-
-  memories: [
-    { title: "The day we met", text: "You looked really shy, got to know you and found out you were the opposite.", photo: "" },
-    { title: "That inside joke", text: "Explain it badly, she'll laugh anyway.", photo: "" },
-    { title: "When you had my back", text: "You were by my side on in my lowest, when i was facing COS110, when i was losing faith, i think you are very wise🤞.", photo: "" },
-    { title: "The funniest disaster", text: "Every friendship has one.", photo: "" },
-    { title: "Something I never told you", text: "You are a blessing to my life, my manna from heaven.", photo: "" },
-    { title: "What's next", text: "With a lot planned for next year, i'll be there when you need me.", photo: "" }
-  ],
-
   // Add { photo: "images/photo.jpg", caption: "..." } or { video: "images/clip.mp4", caption: "..." } per gallery slide.
   gallery: [
     { photo: "images/WhatsApp Image 2026-12-26 at 21.12.43.jpeg", caption: "" },
@@ -61,17 +138,34 @@ const CONFIG = {
 
   candles: 5,
 
-  letterTitle: "These are for you.",
-  letter: [
-    "You asked me once to code you a rose. I didn't want to give you just one.",
-    "If next time you want roses, you can stare in the mirror. Real roses fade. These won't.",
-    "Happy birthday. Thank you for being exactly who you are, you are deeply appreciated❤️."
-  ]
 };
 /* ===================================================================== */
 
 const $ = id => document.getElementById(id);
 const rnd = (a, b) => a + Math.random() * (b - a);
+function getText(path) {
+  return path.split('.').reduce((value, key) => value == null ? undefined : value[key], CONFIG.text);
+}
+function formatText(template, values) {
+  return Object.entries(values).reduce((result, [key, value]) => result.replaceAll(`{${key}}`, String(value)), String(template));
+}
+function applyConfiguredText() {
+  document.documentElement.lang = CONFIG.text.page.language || 'en';
+  document.title = CONFIG.text.page.title || '';
+  document.querySelectorAll('[data-copy]').forEach(node => {
+    const value = getText(node.dataset.copy);
+    node.textContent = value == null ? '' : String(value);
+  });
+  document.querySelectorAll('[data-copy-aria-label]').forEach(node => {
+    const value = getText(node.dataset.copyAriaLabel);
+    if (value != null) node.setAttribute('aria-label', String(value));
+  });
+  document.querySelectorAll('[data-copy-placeholder]').forEach(node => {
+    const value = getText(node.dataset.copyPlaceholder);
+    if (value != null) node.setAttribute('placeholder', String(value));
+  });
+}
+applyConfiguredText();
 
 /* ---------- scene switching ---------- */
 const onEnter = {};
@@ -111,7 +205,7 @@ function go(id) {
 }
 
 /* ---------- gate ---------- */
-$('hint').textContent = CONFIG.hint;
+ $('hint').textContent = CONFIG.text.gate.hint;
 function tryUnlock() {
   const v = $('pw').value.trim().toLowerCase();
   if (v === CONFIG.password.toLowerCase()) {
@@ -128,8 +222,9 @@ $('pw').addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); }
 $('herName').textContent = CONFIG.name;
 onEnter.intro = () => {
   burst(innerWidth / 2, innerHeight / 3, 120);
+  const introText = CONFIG.text.intro.body;
   const t = $('typed'); t.textContent = ''; let i = 0;
-  (function type() { if (i <= CONFIG.intro.length) { t.textContent = CONFIG.intro.slice(0, i++); setTimeout(type, 38); } })();
+  (function type() { if (i <= introText.length) { t.textContent = introText.slice(0, i++); setTimeout(type, 38); } })();
 };
 
 /* ---------- countdown + cinematic opening ---------- */
@@ -140,7 +235,7 @@ function beginOpening() {
   openingTimers.forEach(clearTimeout); openingTimers = [];
   node.textContent = ''; node.classList.remove('visible');
   if (window.AudioEngine && window.AudioEngine.isStarted) startPlaylist('show');
-  const lines = (CONFIG.opening || []).map(line => String(line).replaceAll('{name}', CONFIG.name));
+  const lines = (CONFIG.text.opening.lines || []).map(line => String(line).replaceAll('{name}', CONFIG.name));
   let index = 0;
   function nextLine() {
     if (token !== openingToken) return;
@@ -171,6 +266,7 @@ function startCountdownOrPreview() {
   const preview = params.get('preview') === '1';
   const unlock = Date.parse(CONFIG.unlockAt);
   const audioHint = $('countdownAudioHint');
+  audioHint.textContent = CONFIG.text.countdown.audio.start;
   audioHint.hidden = !COUNTDOWN_TRACKS.length;
   if (preview || !Number.isFinite(unlock) || Date.now() >= unlock) {
     if (countdownTimer) clearInterval(countdownTimer);
@@ -215,16 +311,16 @@ function startPlaylistFromGesture(event) {
   if ($('countdown').classList.contains('active')) {
     const hint = $('countdownAudioHint');
     if (activePlaylist !== 'countdown' || !window.AudioEngine || !window.AudioEngine.isStarted)
-      hint.textContent = 'Loading the first song…';
-    if (!startPlaylist('countdown')) hint.textContent = 'Music could not start. Try tapping again or use another browser.';
+      hint.textContent = CONFIG.text.countdown.audio.loading;
+    if (!startPlaylist('countdown')) hint.textContent = CONFIG.text.countdown.audio.startError;
   } else startPlaylist('show');
 }
 window.addEventListener('birthday-audio-status', event => {
   if (!$('countdown').classList.contains('active')) return;
   const hint = $('countdownAudioHint');
-  if (event.detail && event.detail.status === 'playing') hint.textContent = 'Countdown soundtrack is playing';
+  if (event.detail && event.detail.status === 'playing') hint.textContent = CONFIG.text.countdown.audio.playing;
   if (event.detail && event.detail.status === 'error') {
-    hint.textContent = 'The soundtrack could not load. Check your connection, then tap again.';
+    hint.textContent = CONFIG.text.countdown.audio.loadError;
     activePlaylist = null;
   }
 });
@@ -240,14 +336,19 @@ const grads = [
   'linear-gradient(160deg,#f7b733,#fc4a1a)', 'linear-gradient(160deg,#00c6ff,#0072ff)'
 ];
 let wi = 0;
-$('bars').innerHTML = CONFIG.wrapped.map(() => '<i></i>').join('');
+$('bars').innerHTML = CONFIG.text.wrapped.slides.map(() => '<i></i>').join('');
 function renderWrapped() {
-  const s = CONFIG.wrapped[wi];
+  const s = CONFIG.text.wrapped.slides[wi];
   $('story').style.background = grads[wi % grads.length];
   [...$('bars').children].forEach((b, i) => b.classList.toggle('on', i <= wi));
-  $('slide').innerHTML = `<div class="pop"><div class="label">${s.label}</div><div class="big" id="bigNum">${s.big}</div><div class="text">${s.text}</div></div>`;
+  const slide = $('slide'); slide.replaceChildren();
+  const pop = document.createElement('div'); pop.className = 'pop';
+  const label = document.createElement('div'); label.className = 'label'; label.textContent = s.label;
+  const big = document.createElement('div'); big.className = 'big'; big.id = 'bigNum'; big.textContent = s.big;
+  const text = document.createElement('div'); text.className = 'text'; text.textContent = s.text;
+  pop.append(label, big, text); slide.appendChild(pop);
   if (/^[\d,]+$/.test(s.big)) countUp($('bigNum'), parseInt(s.big.replace(/,/g, ''), 10));
-  $('wrapNext').style.visibility = wi === CONFIG.wrapped.length - 1 ? 'visible' : 'hidden';
+  $('wrapNext').style.visibility = wi === CONFIG.text.wrapped.slides.length - 1 ? 'visible' : 'hidden';
 }
 function countUp(el, target) {
   const t0 = performance.now();
@@ -260,14 +361,14 @@ function countUp(el, target) {
 $('story').onclick = e => {
   const r = e.currentTarget.getBoundingClientRect();
   if (e.clientX - r.left < r.width / 3) wi = Math.max(0, wi - 1);
-  else wi = Math.min(CONFIG.wrapped.length - 1, wi + 1);
+  else wi = Math.min(CONFIG.text.wrapped.slides.length - 1, wi + 1);
   renderWrapped();
 };
 onEnter.wrapped = () => { wi = 0; renderWrapped(); };
 
 /* ---------- memory stars ---------- */
 const spots = [[20, 30], [74, 24], [42, 48], [82, 58], [22, 70], [58, 72], [50, 30], [32, 85]];
-CONFIG.memories.forEach((m, i) => {
+CONFIG.text.stars.memories.forEach((m, i) => {
   const b = document.createElement('button');
   b.className = 'mstar';
   const [x, y] = spots[i % spots.length];
@@ -308,7 +409,7 @@ let galleryIndex = 0, galleryRenderToken = 0, galleryVideoMutedMusic = false;
 function getGalleryMedia(item, index) {
   const videoExtension = /\.(mp4|m4v|webm|ogv)(?:[?#].*)?$/i;
   if (typeof item === 'string') {
-    return { type: videoExtension.test(item) ? 'video' : 'image', src: item, caption: '', poster: '', alt: `Memory ${index + 1}` };
+    return { type: videoExtension.test(item) ? 'video' : 'image', src: item, caption: '', poster: '', alt: formatText(CONFIG.text.gallery.memoryFallback, { index: index + 1 }) };
   }
   item = item || {};
   const src = item.video || item.src || item.photo || '';
@@ -318,7 +419,7 @@ function getGalleryMedia(item, index) {
     src: src,
     caption: item.caption || '',
     poster: item.poster || '',
-    alt: item.alt || item.caption || `Memory ${index + 1}`
+    alt: item.alt || item.caption || formatText(CONFIG.text.gallery.memoryFallback, { index: index + 1 })
   };
 }
 function restoreGalleryMusic() {
@@ -347,7 +448,7 @@ function renderGallery() {
     empty.hidden = false;
     caption.textContent = '';
     prev.disabled = true; next.disabled = true;
-    proceed.textContent = 'Continue'; proceed.hidden = false;
+    proceed.textContent = CONFIG.text.gallery.continueButton; proceed.hidden = false;
     return;
   }
   galleryIndex = Math.max(0, Math.min(galleryIndex, items.length - 1));
@@ -361,7 +462,7 @@ function renderGallery() {
       photo.hidden = true; photo.removeAttribute('src'); photo.alt = '';
       video.hidden = !media.src;
       video.controls = true; video.playsInline = true; video.preload = 'metadata';
-      video.setAttribute('aria-label', media.caption ? `Gallery video: ${media.caption}` : `Gallery video ${galleryIndex + 1}`);
+      video.setAttribute('aria-label', media.caption ? formatText(CONFIG.text.gallery.videoLabel, { caption: media.caption }) : formatText(CONFIG.text.gallery.videoNumberLabel, { index: galleryIndex + 1 }));
       if (media.poster) video.poster = media.poster; else video.removeAttribute('poster');
       if (media.src && video.getAttribute('src') !== media.src) {
         video.removeAttribute('src'); video.src = media.src; video.load();
@@ -383,7 +484,7 @@ function renderGallery() {
   items.forEach((_, i) => {
     const dot = document.createElement('button');
     dot.type = 'button'; dot.className = 'gallery-dot' + (i === galleryIndex ? ' active' : '');
-    dot.setAttribute('aria-label', `Show memory ${i + 1} of ${items.length}`);
+    dot.setAttribute('aria-label', formatText(CONFIG.text.gallery.dotLabel, { index: i + 1, total: items.length }));
     dot.setAttribute('aria-current', i === galleryIndex ? 'true' : 'false');
     dot.onclick = () => { galleryIndex = i; renderGallery(); };
     dots.appendChild(dot);
@@ -391,7 +492,7 @@ function renderGallery() {
   prev.disabled = galleryIndex === 0;
   next.disabled = galleryIndex === items.length - 1;
   proceed.hidden = galleryIndex !== items.length - 1;
-  proceed.textContent = 'Continue';
+  proceed.textContent = CONFIG.text.gallery.continueButton;
 }
 function moveGallery(delta) {
   const count = (CONFIG.gallery || []).length;
@@ -428,7 +529,7 @@ function blowOut(c) {
   const lit = document.querySelectorAll('.candle:not(.out)').length;
   if (lit === 0) {
     if (micStream) micStream.getTracks().forEach(t => t.stop());
-    $('cakeStatus').textContent = 'Wish made. 💫';
+    $('cakeStatus').textContent = CONFIG.text.cake.wishMadeStatus;
     $('micBtn').style.display = 'none';
     burst(innerWidth / 2, innerHeight / 2, 220);
     setTimeout(() => { $('finaleBtn').style.display = 'inline-block'; }, 1200);
@@ -442,7 +543,7 @@ $('micBtn').onclick = async () => {
     ac.createMediaStreamSource(micStream).connect(an);
     const buf = new Uint8Array(an.fftSize);
     let hot = 0, cool = 0;
-    $('cakeStatus').textContent = 'Listening… blow!';
+    $('cakeStatus').textContent = CONFIG.text.cake.listeningStatus;
     (function listen() {
       an.getByteTimeDomainData(buf);
       let sum = 0; for (const v of buf) { const d = (v - 128) / 128; sum += d * d; }
@@ -456,7 +557,7 @@ $('micBtn').onclick = async () => {
       if (document.querySelectorAll('.candle:not(.out)').length) requestAnimationFrame(listen);
     })();
   } catch (e) {
-    $('cakeStatus').textContent = "Couldn't reach the mic. Tap each candle instead.";
+    $('cakeStatus').textContent = CONFIG.text.cake.micErrorStatus;
   }
 };
 
@@ -639,8 +740,15 @@ function animateBloom() {
 function bloomDone() {
   $('bouquetSvg').classList.add('sway');
   const L = $('letter');
-  L.innerHTML = `<h2>${CONFIG.letterTitle}</h2>` + CONFIG.letter.map(p => `<p>${p}</p>`).join('') +
-    `<p class="sig">— ${CONFIG.from}</p><button class="btn ghost" onclick="L_replay()">Watch them bloom again 🌹</button>`;
+  L.replaceChildren();
+  const heading = document.createElement('h2'); heading.textContent = CONFIG.text.bouquet.letterTitle;
+  L.appendChild(heading);
+  CONFIG.text.bouquet.letter.forEach(line => {
+    const paragraph = document.createElement('p'); paragraph.textContent = line; L.appendChild(paragraph);
+  });
+  const signature = document.createElement('p'); signature.className = 'sig'; signature.textContent = `— ${CONFIG.text.bouquet.signature}`; L.appendChild(signature);
+  const replay = document.createElement('button'); replay.className = 'btn ghost'; replay.textContent = CONFIG.text.bouquet.replayButton;
+  replay.addEventListener('click', L_replay); L.appendChild(replay);
   setTimeout(() => L.classList.add('show'), 300);
   petalsFalling = true;
 }
