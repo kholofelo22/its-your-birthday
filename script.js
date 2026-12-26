@@ -52,9 +52,7 @@ const CONFIG = {
       nextButton: "Next",
       memories: [
         { title: "The day we met", text: "You looked really shy, got to know you and found out you were the opposite.", photo: "" },
-        { title: "That inside joke", text: "Explain it badly, she'll laugh anyway.", photo: "" },//remove or select a different header
         { title: "When you had my back", text: "You were by my side on in my lowest, when i was facing COS110, when i was losing faith, i think you are very wise🤞.", photo: "" },
-        { title: "The funniest disaster", text: "Every friendship has one.", photo: "" },//remove or select a different header
         { title: "Something I never told you", text: "You are a blessing to my life, my manna from heaven.", photo: "" },
         { title: "What's next", text: "With a lot planned for next year, i'll be there when you need me.", photo: "" }
       ]
