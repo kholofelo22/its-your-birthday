@@ -198,10 +198,24 @@ function startPlaylist(which) {
   return !!started;
 }
 function startPlaylistFromGesture() {
-  if ($('countdown').classList.contains('active')) startPlaylist('countdown');
-  else startPlaylist('show');
+  if ($('countdown').classList.contains('active')) {
+    const hint = $('countdownAudioHint');
+    if (activePlaylist !== 'countdown' || !window.AudioEngine || !window.AudioEngine.isStarted)
+      hint.textContent = 'Loading the first song…';
+    if (!startPlaylist('countdown')) hint.textContent = 'Music could not start. Try tapping again or use another browser.';
+  } else startPlaylist('show');
 }
+window.addEventListener('birthday-audio-status', event => {
+  if (!$('countdown').classList.contains('active')) return;
+  const hint = $('countdownAudioHint');
+  if (event.detail && event.detail.status === 'playing') hint.textContent = 'Countdown soundtrack is playing';
+  if (event.detail && event.detail.status === 'error') {
+    hint.textContent = 'The soundtrack could not load. Check your connection, then tap again.';
+    activePlaylist = null;
+  }
+});
 document.addEventListener('pointerdown', startPlaylistFromGesture, { passive: true, capture: true });
+document.addEventListener('touchstart', startPlaylistFromGesture, { passive: true, capture: true });
 document.addEventListener('keydown', startPlaylistFromGesture, true);
 
 

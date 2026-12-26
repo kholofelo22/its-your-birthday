@@ -68,6 +68,15 @@
     } catch (_) {}
   }
 
+  function notifyAudioStatus(status, index) {
+    if (!window.CustomEvent || !window.dispatchEvent) return;
+    try {
+      window.dispatchEvent(new window.CustomEvent('birthday-audio-status', {
+        detail: { status: status, index: index }
+      }));
+    } catch (_) {}
+  }
+
   function setTracks(trackUrls) {
     var next = trackUrls.slice();
     if (next.join('\n') === tracks.join('\n')) return;
@@ -115,6 +124,7 @@
         loading[index] = null;
         rawData[index] = null;
         rawLoading[index] = null;
+        if (active && generation === runId && !buffer && index === 0) notifyAudioStatus('error', index);
         if (active && generation === runId && !current && buffer) startFirstReady(runId, index);
         return buffer;
       });
@@ -251,6 +261,7 @@
       };
       liveSegments.push(segment);
       source.start(startAt);
+      if (index === 0) notifyAudioStatus('playing', index);
       if (fadeIn > 0) setGain(gain, 1, startAt, fadeIn);
       return segment;
     } catch (_) { return null; }
