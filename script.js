@@ -7,21 +7,21 @@ const CONFIG = {
   text: {
     page: { title: "Happy Birthday", language: "en" },
     countdown: {
-      kicker: "A little something is waiting",
-      title: "Something is waiting for you…",
-      ariaLabel: "Countdown to your birthday",
+      kicker: "Ke tlala ka wena thata, ko iretse something nyana",
+      title: "Specially made for wena…",
+      ariaLabel: "Took me a lot of time mar it was definately worth it",
       units: { days: "days", hours: "hours", minutes: "minutes", seconds: "seconds" },
       audio: {
-        start: "Tap anywhere to start the countdown soundtrack",
+        start: "Tap anywhere onyako utlwella music nyana during countdown",
         loading: "Loading the first song…",
         startError: "Music could not start. Try tapping again or use another browser.",
-        playing: "Countdown soundtrack is playing",
+        playing: "Keo dlalla sefela today, ka drop ka 12",
         loadError: "The soundtrack could not load. Check your connection, then tap again."
       }
     },
     opening: {
-      lines: ["xi tekile nkari wa mina, i hope you'll notice my effort", "Tap anywhere"],
-      skipButton: "Tap to continue"
+      lines: ["", "You gonna love this"],
+      skipButton: ""
     },
     gate: {
       heading: "Open up and see what i have for you.",
@@ -32,14 +32,14 @@ const CONFIG = {
     },
     intro: {
       heading: "Happy Birthday",
-      body: "Today a little corner of the internet belongs to you. I built every pixel of it myself.",
-      startButton: "Start ✨"
+      body: "xi tekile nkari wa mina, i hope you'll notice my effort, it was wirth every second, especially xitsonga",
+      startButton: "Start 🫵🏿"
     },
     wrapped: {
       tapInstruction: "tap right for next • left for back",
       continueButton: "Continue",
       slides: [
-        { label: "Your 2026, Special Wrapped", big: "✨", text: "A year in review. Starring you!!!🫵🏿🫵🏿" },
+        { label: "Your 2026, Special Wrapped", big: "😭😭", text: "A year in review. Starring you!!!🫵🏿🫵🏿" },
         { label: "Times you made me laugh", big: "1,284", text: "Comedian." },
         { label: "Top word of your year", big: "'Bitch'", text: "It's stuck in my head now." },
         { label: "Moment of the year", big: "The night just after HypeNation", text: "I just wanted the conversation to go on and on and on..." },
@@ -52,9 +52,9 @@ const CONFIG = {
       nextButton: "Next",
       memories: [
         { title: "The day we met", text: "You looked really shy, got to know you and found out you were the opposite.", photo: "" },
-        { title: "That inside joke", text: "Explain it badly, she'll laugh anyway.", photo: "" },
+        { title: "That inside joke", text: "Explain it badly, she'll laugh anyway.", photo: "" },//remove or select a different header
         { title: "When you had my back", text: "You were by my side on in my lowest, when i was facing COS110, when i was losing faith, i think you are very wise🤞.", photo: "" },
-        { title: "The funniest disaster", text: "Every friendship has one.", photo: "" },
+        { title: "The funniest disaster", text: "Every friendship has one.", photo: "" },//remove or select a different header
         { title: "Something I never told you", text: "You are a blessing to my life, my manna from heaven.", photo: "" },
         { title: "What's next", text: "With a lot planned for next year, i'll be there when you need me.", photo: "" }
       ]
@@ -76,25 +76,30 @@ const CONFIG = {
     },
     cake: {
       heading: "Make a wish…",
-      instruction: "…then blow out the candles. Yes, actually blow.",
+      instruction: "…then hunga makhandlela. Yes, actually blow!!!",
       micButton: "🎤 Let me hear you blow",
       initialStatus: "No mic? Tap each candle.",
       wishMadeStatus: "Wish made. 💫",
       listeningStatus: "Listening… blow!",
       micErrorStatus: "Couldn't reach the mic. Tap each candle instead.",
-      finaleButton: "One more thing… 🌹"
+      finaleButton: "One more thing…"
     },
     fireworks: {
       canvasLabel: "Fireworks in the night sky",
       continueButton: "Continue to your flowers",
-      hint: "Tap anywhere to launch your own firework"
+      hint: "Youll see a firework if you tap anywhere on the screen"
     },
     bouquet: {
       ariaLabel: "A bouquet of red roses",
       letterTitle: "These are for you.",
       letter: [
         "You asked me once to code you a rose. I didn't want to give you just one.",
-        "If next time you want roses, you can stare in the mirror. Real roses fade. These won't.",
+        "If you want roses next time, you can stare in the mirror. U sasekile, Ndzi themba kuri Xikwembu xi ta ku nyiketa many more years.",
+        "Just know hore i really appreciate you being in my life, youre special and i dont wanna lose you.",
+        "My intentions for befriending you were for something else, but instead i got something better.",
+        "This might sound a bit weird marr your birthday really means a lot to me kaore if it wasnt for this day i wouldnt have such a special gem in my life.",
+        "A special soul that i feel obliged to protect and cherish.",
+        ".",
         "Happy birthday. Thank you for being exactly who you are, you are deeply appreciated❤️."
       ],
       signature: "Bra Kholo",
