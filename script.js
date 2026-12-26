@@ -47,8 +47,16 @@ const CONFIG = {
     { title: "What's next", text: "With a lot planned for next year, i'll be there when you need me.", photo: "" }
   ],
 
-  // Add { photo: "images/filename.jpg", caption: "A little memory" } for each gallery slide.
-  gallery: [],
+  // Add { photo: "images/photo.jpg", caption: "..." } or { video: "images/clip.mp4", caption: "..." } per gallery slide.
+  gallery: [
+    { photo: "images/WhatsApp Image 2026-12-26 at 21.12.43.jpeg", caption: "" },
+    { photo: "images/WhatsApp Image 2026-12-26 at 21.12.43 (1).jpeg", caption: "" },
+    { video: "images/WhatsApp Video 2026-12-26 at 21.13.07.mp4", caption: "" },
+    { photo: "images/WhatsApp Image 2026-12-26 at 21.16.17.jpeg", caption: "" },
+    { photo: "images/WhatsApp Image 2026-12-26 at 21.16.18.jpeg", caption: "" },
+    { photo: "images/WhatsApp Image 2026-12-26 at 21.16.18 (1).jpeg", caption: "" },
+    { video: "images/WhatsApp Video 2026-12-26 at 21.18.22.mp4", caption: "" }
+  ],
 
   candles: 5,
 
@@ -79,6 +87,15 @@ function go(id) {
     s.classList.toggle('active', s === target);
   });
   if (previous && previous.id === 'fireworks' && id !== 'fireworks' && window.FireworksScene) window.FireworksScene.stop();
+  if (previous && previous.id === 'gallery') {
+    const galleryVideo = $('galleryVideo');
+    restoreGalleryMusic();
+    galleryVideo.pause();
+    galleryVideo.hidden = true;
+    galleryVideo.removeAttribute('src');
+    galleryVideo.removeAttribute('poster');
+    galleryVideo.load();
+  }
   if (onEnter[id]) onEnter[id]();
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   requestAnimationFrame(() => {
@@ -198,7 +215,8 @@ function startPlaylist(which) {
   if (started) activePlaylist = which;
   return !!started;
 }
-function startPlaylistFromGesture() {
+function startPlaylistFromGesture(event) {
+  if (event && event.target && event.target.closest && event.target.closest('#galleryVideo')) return;
   if ($('countdown').classList.contains('active')) {
     const hint = $('countdownAudioHint');
     if (activePlaylist !== 'countdown' || !window.AudioEngine || !window.AudioEngine.isStarted)
@@ -290,15 +308,47 @@ sizeSky(); addEventListener('resize', sizeSky);
   requestAnimationFrame(drawSky);
 })(0);
 
-/* ---------- photo memories gallery ---------- */
-let galleryIndex = 0;
+/* ---------- photo and video memories gallery ---------- */
+let galleryIndex = 0, galleryRenderToken = 0, galleryVideoMutedMusic = false;
+function getGalleryMedia(item, index) {
+  const videoExtension = /\.(mp4|m4v|webm|ogv)(?:[?#].*)?$/i;
+  if (typeof item === 'string') {
+    return { type: videoExtension.test(item) ? 'video' : 'image', src: item, caption: '', poster: '', alt: `Memory ${index + 1}` };
+  }
+  item = item || {};
+  const src = item.video || item.src || item.photo || '';
+  const type = item.type === 'video' || !!item.video || videoExtension.test(String(src)) ? 'video' : 'image';
+  return {
+    type: type,
+    src: src,
+    caption: item.caption || '',
+    poster: item.poster || '',
+    alt: item.alt || item.caption || `Memory ${index + 1}`
+  };
+}
+function restoreGalleryMusic() {
+  if (galleryVideoMutedMusic && window.AudioEngine && window.AudioEngine.isStarted && window.AudioEngine.isMuted)
+    window.AudioEngine.toggle();
+  galleryVideoMutedMusic = false;
+}
+$('galleryVideo').addEventListener('play', () => {
+  if (window.AudioEngine && window.AudioEngine.isStarted && !window.AudioEngine.isMuted && window.AudioEngine.toggle) {
+    window.AudioEngine.toggle();
+    galleryVideoMutedMusic = true;
+  }
+});
+$('galleryVideo').addEventListener('pause', restoreGalleryMusic);
+$('galleryVideo').addEventListener('ended', restoreGalleryMusic);
 function renderGallery() {
+  const renderToken = ++galleryRenderToken;
   const items = CONFIG.gallery || [];
-  const photo = $('galleryPhoto'), empty = $('galleryEmpty'), caption = $('galleryCaption');
+  const photo = $('galleryPhoto'), video = $('galleryVideo'), empty = $('galleryEmpty'), caption = $('galleryCaption');
   const dots = $('galleryDots'), prev = $('galleryPrev'), next = $('galleryNext'), proceed = $('galleryContinue');
   dots.innerHTML = '';
+  video.pause();
   if (!items.length) {
-    photo.hidden = true; photo.removeAttribute('src');
+    photo.hidden = true; photo.removeAttribute('src'); photo.alt = '';
+    video.hidden = true; video.removeAttribute('src'); video.removeAttribute('poster'); video.load();
     empty.hidden = false;
     caption.textContent = '';
     prev.disabled = true; next.disabled = true;
@@ -306,23 +356,39 @@ function renderGallery() {
     return;
   }
   galleryIndex = Math.max(0, Math.min(galleryIndex, items.length - 1));
-  const item = items[galleryIndex];
-  empty.hidden = true;
+  const item = items[galleryIndex], media = getGalleryMedia(item, galleryIndex);
+  empty.hidden = !!media.src;
   photo.classList.add('changing');
-  const showPhoto = () => {
-    photo.src = item.photo;
-    photo.alt = item.caption || `Memory ${galleryIndex + 1}`;
-    photo.hidden = !item.photo;
-    requestAnimationFrame(() => photo.classList.remove('changing'));
+  video.classList.add('changing');
+  const showMedia = () => {
+    if (renderToken !== galleryRenderToken) return;
+    if (media.type === 'video') {
+      photo.hidden = true; photo.removeAttribute('src'); photo.alt = '';
+      video.hidden = !media.src;
+      video.controls = true; video.playsInline = true; video.preload = 'metadata';
+      video.setAttribute('aria-label', media.caption ? `Gallery video: ${media.caption}` : `Gallery video ${galleryIndex + 1}`);
+      if (media.poster) video.poster = media.poster; else video.removeAttribute('poster');
+      if (media.src && video.getAttribute('src') !== media.src) {
+        video.removeAttribute('src'); video.src = media.src; video.load();
+      } else if (media.src && video.readyState) {
+        try { video.currentTime = 0; } catch (_) {}
+      }
+      requestAnimationFrame(() => { if (renderToken === galleryRenderToken) video.classList.remove('changing'); });
+    } else {
+      video.hidden = true; video.removeAttribute('src'); video.removeAttribute('poster'); video.load();
+      if (media.src) { photo.src = media.src; photo.alt = media.alt; photo.hidden = false; }
+      else { photo.hidden = true; photo.removeAttribute('src'); photo.alt = ''; }
+      requestAnimationFrame(() => { if (renderToken === galleryRenderToken) photo.classList.remove('changing'); });
+    }
   };
-  if (photo.src && photo.src !== new URL(item.photo, document.baseURI).href) {
-    setTimeout(showPhoto, 160);
-  } else showPhoto();
-  caption.textContent = item.caption || '';
+  const visibleSource = !photo.hidden && photo.currentSrc ? photo.currentSrc : (!video.hidden && video.currentSrc ? video.currentSrc : '');
+  const nextSource = media.src ? new URL(media.src, document.baseURI).href : '';
+  if (visibleSource && visibleSource !== nextSource) setTimeout(showMedia, 160); else showMedia();
+  caption.textContent = media.caption;
   items.forEach((_, i) => {
     const dot = document.createElement('button');
     dot.type = 'button'; dot.className = 'gallery-dot' + (i === galleryIndex ? ' active' : '');
-    dot.setAttribute('aria-label', `Show photo ${i + 1} of ${items.length}`);
+    dot.setAttribute('aria-label', `Show memory ${i + 1} of ${items.length}`);
     dot.setAttribute('aria-current', i === galleryIndex ? 'true' : 'false');
     dot.onclick = () => { galleryIndex = i; renderGallery(); };
     dots.appendChild(dot);
@@ -338,11 +404,13 @@ function moveGallery(delta) {
   galleryIndex = Math.max(0, Math.min(count - 1, galleryIndex + delta));
   renderGallery();
 }
-$('galleryPrev').onclick = () => moveGallery(-1);
+ $('galleryPrev').onclick = () => moveGallery(-1);
 $('galleryNext').onclick = () => moveGallery(1);
 onEnter.gallery = renderGallery;
 let galleryPointerX = null;
-$('galleryFrame').addEventListener('pointerdown', e => { galleryPointerX = e.clientX; });
+$('galleryFrame').addEventListener('pointerdown', e => {
+  galleryPointerX = e.target === $('galleryVideo') ? null : e.clientX;
+});
 $('galleryFrame').addEventListener('pointerup', e => {
   if (galleryPointerX === null) return;
   const delta = e.clientX - galleryPointerX; galleryPointerX = null;
