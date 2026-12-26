@@ -1,7 +1,7 @@
 (function (window) {
   'use strict';
 
-  var CROSSFADE_SECONDS = 3.5;
+  var CROSSFADE_SECONDS = 5;
   var FADE_IN_SECONDS = 1.5;
   var FADE_TOGGLE_SECONDS = 3.5;
   var ANALYSIS_INTERVAL_MS = 40;
@@ -149,6 +149,28 @@
     } catch (_) {}
   }
 
+  function crossfadeGains(outgoing, incoming, time, duration) {
+    if (!outgoing || !incoming || !context) return;
+    var samples = 65;
+    var fadeOut = new Float32Array(samples);
+    var fadeIn = new Float32Array(samples);
+    for (var i = 0; i < samples; i += 1) {
+      var progress = i / (samples - 1);
+      fadeOut[i] = Math.cos(progress * Math.PI / 2);
+      fadeIn[i] = Math.sin(progress * Math.PI / 2);
+    }
+    var when = Math.max(context.currentTime, time || context.currentTime);
+    try {
+      outgoing.gain.cancelScheduledValues(when);
+      outgoing.gain.setValueCurveAtTime(fadeOut, when, duration);
+      incoming.gain.cancelScheduledValues(when);
+      incoming.gain.setValueCurveAtTime(fadeIn, when, duration);
+    } catch (_) {
+      setGain(outgoing, 0, when, duration);
+      setGain(incoming, 1, when, duration);
+    }
+  }
+
   function stopSegments() {
     liveSegments.slice().forEach(function (segment) {
       try { segment.source.onended = null; segment.source.stop(); } catch (_) {}
@@ -183,8 +205,7 @@
       }
       segment.next = next;
       if (overlap > 0) {
-        setGain(segment.gain, 0, startAt, overlap);
-        setGain(next.gain, 1, startAt, overlap);
+        crossfadeGains(segment.gain, next.gain, startAt, overlap);
       }
       var delay = Math.max(0, (startAt - context.currentTime) * 1000);
       window.setTimeout(function () {
@@ -202,7 +223,7 @@
       var source = context.createBufferSource();
       var gain = context.createGain();
       source.buffer = buffer;
-      gain.gain.value = fadeIn > 0 ? 0 : 1;
+      gain.gain.value = 0;
       source.connect(gain);
       gain.connect(masterGain);
       var segment = {
