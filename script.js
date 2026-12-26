@@ -55,7 +55,8 @@ const CONFIG = {
     { photo: "images/WhatsApp Image 2026-12-26 at 21.16.17.jpeg", caption: "" },
     { photo: "images/WhatsApp Image 2026-12-26 at 21.16.18.jpeg", caption: "" },
     { photo: "images/WhatsApp Image 2026-12-26 at 21.16.18 (1).jpeg", caption: "" },
-    { video: "images/WhatsApp Video 2026-12-26 at 21.18.22.mp4", caption: "" }
+    { video: "images/WhatsApp Video 2026-12-26 at 21.18.22.mp4", caption: "" },
+    { video: "images/WhatsApp Video 2026-12-26 at 21.27.14.mp4", caption: "" }
   ],
 
   candles: 5,
