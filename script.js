@@ -2,7 +2,7 @@ const CONFIG = {
   name: "Akani",
   password: "uncle faouzi",
   song: "",
-  unlockAt: "2026-12-29T00:00:00+02:00", // Update to her birthday midnight in Africa/Johannesburg.
+  unlockAt: "2026-12-29T00:00:00+02:00", // Her birthday, midnight South Africa time.
   // Edit CONFIG.text below to personalize all visitor-facing wording, grouped by screen.
   text: {
     page: { title: "Happy Birthday", language: "en" },
@@ -92,7 +92,7 @@ const CONFIG = {
       letterTitle: "These are for you.",
       letter: [
         "You once asked me to code you a rose. I didn't want to give you just one.",
-        "Next time you want roses, just look in the mirror. U sasekile. ndzi themba leswaku Xikwembu xi ta ku nyika many more years.",
+        "Next time you want roses, just look in the mirror. U sasekile. Ndzi themba leswaku Xikwembu xi ta ku nyika many more years.",
         "Just know hore I really appreciate you being in my life. You're special, and I don't want to lose you.",
         "I first befriended you for something else, but I ended up with something better.",
         "This might sound a bit weird, mara your birthday really means a lot to me, kaore without this day I wouldn't have such a special gem in my life.",
