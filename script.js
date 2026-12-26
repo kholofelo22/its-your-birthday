@@ -99,8 +99,9 @@ const CONFIG = {
         "My intentions for befriending you were for something else, but instead i got something better.",
         "This might sound a bit weird marr your birthday really means a lot to me kaore if it wasnt for this day i wouldnt have such a special gem in my life.",
         "A special soul that i feel obliged to protect and cherish.",
-        ".",
-        "Happy birthday. Thank you for being exactly who you are, you are deeply appreciated❤️."
+        "God must have really took his time ka wena.",
+        "loko a hetile ku ku vumba, a ri wena u masterpiece, then he sent you as a gift to me, a gift worth more that any mineral in this world.",
+        "Happy birthday. Thank you for being exactly who you are, you are deeply appreciated, ko rata thata❤️."
       ],
       signature: "Bra Kholo",
       replayButton: "Watch them bloom again 🌹"
