@@ -8,11 +8,12 @@ const CONFIG = {
   unlockAt: "2026-12-29T00:00:00+02:00", // Update to her birthday midnight in Africa/Johannesburg.
   opening: ["Somebody made something for you…", "It took a while.", "Happy birthday, {Sesi Akiii❤️}."],
   countdownTracks: [
+    "audio/ballerz-birthday.mp3",
     "audio/asibe-happy.mp3",
     "audio/xigubu.mp3",
     "audio/baby-girl.mp3",
     "audio/shayla.mp3",
-    "audio/ballerz-birthday.mp3",
+
     "audio/into-ingawe.mp3",
     "audio/jiki-jiki.mp3",
     "audio/kekele-heke.mp3",
