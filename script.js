@@ -6,7 +6,7 @@ const CONFIG = {
   song: "",
   intro: "Today a little corner of the internet belongs to you. I built every pixel of it myself.",
   unlockAt: "2026-12-29T00:00:00+02:00", // Update to her birthday midnight in Africa/Johannesburg.
-  opening: ["Somebody made something for you…", "It took a while.", "Happy birthday, {Sesi Akiii❤️}."],
+  opening: ["ndzi ku endlele xingwana, u ta xi randza", "xi tekile nkari wa mina, i hope you'll notice my effort", "Aki Aki❤️❤️"],
   countdownTracks: [
     "audio/ballerz-birthday.mp3",
     "audio/asibe-happy.mp3",
