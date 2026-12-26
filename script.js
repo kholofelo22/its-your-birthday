@@ -5,7 +5,7 @@ const CONFIG = {
   hint: "Your favourite icecream store🍦🍨",
   song: "",
   intro: "Today a little corner of the internet belongs to you. I built every pixel of it myself.",
-  unlockAt: "2026-12-23T00:00:00+02:00", // Update to her birthday midnight in Africa/Johannesburg.
+  unlockAt: "2026-12-29T00:00:00+02:00", // Update to her birthday midnight in Africa/Johannesburg.
   opening: ["Somebody made something for you…", "It took a while.", "Happy birthday, {name}."],
   countdownTracks: [], // Add your countdown audio path here, for example: "audio/countdown.mp3".
   showTracks: [
