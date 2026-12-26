@@ -6,7 +6,7 @@ const CONFIG = {
   song: "",
   intro: "Today a little corner of the internet belongs to you. I built every pixel of it myself.",
   unlockAt: "2026-12-29T00:00:00+02:00", // Update to her birthday midnight in Africa/Johannesburg.
-  opening: ["ndzi ku endlele xingwana, u ta xi randza", "xi tekile nkari wa mina, i hope you'll notice my effort", "Aki Aki❤️❤️"],
+  opening: ["xi tekile nkari wa mina, i hope you'll notice my effort", "Tap anywhere"],
   countdownTracks: [
     "audio/ballerz-birthday.mp3",
     "audio/asibe-happy.mp3",
@@ -170,12 +170,6 @@ function startCountdownOrPreview() {
   const jump = params.get('scene');
   const preview = params.get('preview') === '1';
   const unlock = Date.parse(CONFIG.unlockAt);
-  const zone = 'Africa/Johannesburg';
-  if (Number.isFinite(unlock)) {
-    $('countdownDate').textContent = new Intl.DateTimeFormat('en-ZA', {
-      timeZone: zone, dateStyle: 'long', timeStyle: 'short'
-    }).format(new Date(unlock)) + ' · South Africa time';
-  }
   const audioHint = $('countdownAudioHint');
   audioHint.hidden = !COUNTDOWN_TRACKS.length;
   if (preview || !Number.isFinite(unlock) || Date.now() >= unlock) {
