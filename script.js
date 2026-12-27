@@ -5,7 +5,7 @@ const CONFIG = {
   unlockAt: "2026-12-29T00:00:00+02:00", // Her birthday, midnight South Africa time.
   // Edit CONFIG.text below to personalize all visitor-facing wording, grouped by screen.
   text: {
-    page: { title: "Happy Birthday", language: "en" },
+    page: { title: "The Drop", language: "en" },
     countdown: {
       kicker: "Ke tlala ka wena thata, ko iretse something nyana",
       title: "Specially made for wena…",
