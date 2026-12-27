@@ -20,7 +20,7 @@ const CONFIG = {
       }
     },
     opening: {
-      lines: ["Somebody made something for you…", "It took a while.", "You're going to love this."],
+      lines: ["I made something for you…", "It took a while.", "You're going to love this."],
       skipButton: "Skip"
     },
     gate: {
