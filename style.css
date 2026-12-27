@@ -93,18 +93,35 @@ h1,h2,h3{font-family:'Playfair Display',serif;font-weight:700}
 #galleryContinue{margin-top:16px}
 
 /* ---------- cake ---------- */
-.cake{position:relative;width:300px;height:250px;margin-top:26px}
-.plate{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:300px;height:22px;border-radius:50%;
-  background:radial-gradient(ellipse,#fff 0 55%,#cfc6cc 75%)}
-.tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px}
-.t1{bottom:12px;width:250px;height:84px;background:linear-gradient(#f9c9d6,#e392a8)}
-.t2{bottom:92px;width:190px;height:66px;
-  background:radial-gradient(circle at 10px 0,var(--rose2) 9px,transparent 10px) repeat-x top/20px 18px,linear-gradient(#fff4f7,#f3c3cf)}
-.t1::before{content:"";position:absolute;inset:0;border-radius:14px;
-  background:radial-gradient(circle at 12px 0,#fff 10px,transparent 11px) repeat-x top/24px 20px}
-.candles{position:absolute;left:0;right:0;bottom:158px;display:flex;justify-content:center;gap:20px;z-index:2}
+.cake{position:relative;width:min(320px,92vw);height:270px;margin-top:20px;flex:none}
+.plate{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:100%;height:24px;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 35%,#fff 0 54%,#e6e0dc 72%,#9a8780 100%);box-shadow:0 5px 15px #0006}
+.tier{position:absolute;left:50%;transform:translateX(-50%)}
+.t1{bottom:16px;width:80%;height:128px;border-radius:22px 22px 30px 30px;
+  background:linear-gradient(90deg,#e6dfd9 0%,#fffdf8 14%,#fff 50%,#f5eee8 88%,#d9ccc2 100%);
+  box-shadow:inset 0 -10px 16px #b6a39a35,0 4px 9px #0003}
+.t1::before{content:"";position:absolute;left:-1%;right:-1%;top:-4px;height:30px;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 35%,#fff 0 64%,#eee8e2 78%,#cfc4bb 100%);z-index:1}
+.t1::after{content:"";position:absolute;left:0;right:0;top:7px;height:48px;border-radius:20px 20px 0 0;
+  background:linear-gradient(#4b211c 0 13px,transparent 13px),
+    radial-gradient(ellipse 13px 25px at 12% 10px,#4b211c 98%,transparent 100%),
+    radial-gradient(ellipse 11px 32px at 32% 8px,#4b211c 98%,transparent 100%),
+    radial-gradient(ellipse 14px 22px at 54% 12px,#4b211c 98%,transparent 100%),
+    radial-gradient(ellipse 12px 30px at 76% 9px,#4b211c 98%,transparent 100%),
+    radial-gradient(ellipse 13px 23px at 94% 12px,#4b211c 98%,transparent 100%);
+  z-index:2}
+.t2{bottom:132px;width:80%;height:50px;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 43%,#fffefa 0 60%,#f0e8e1 78%,#d0c2b9 100%);
+  box-shadow:0 3px 5px #8a6e6038;z-index:3}
+.t2::before{content:"";position:absolute;inset:5px 9%;border-radius:50%;
+  background:radial-gradient(circle at 15% 38%,#d63832 0 5px,transparent 6px),
+    radial-gradient(circle at 85% 38%,#d63832 0 5px,transparent 6px),
+    radial-gradient(ellipse at 50% 55%,#fff 0 17%,transparent 19%),
+    radial-gradient(ellipse at 27% 50%,#fff 0 13%,transparent 15%),
+    radial-gradient(ellipse at 73% 50%,#fff 0 13%,transparent 15%)}
+.candles{position:absolute;left:0;right:0;bottom:165px;display:flex;justify-content:center;gap:20px;z-index:4}
 .candle{position:relative;width:12px;height:50px;border-radius:3px;cursor:pointer;
-  background:repeating-linear-gradient(45deg,#fff 0 6px,#ff8fab 6px 12px)}
+  background:repeating-linear-gradient(45deg,#fff 0 7px,#7d4034 7px 10px,#fff 10px 14px)}
 .candle::before{content:"";position:absolute;left:5px;top:-6px;width:2px;height:7px;background:#3a2a20}
 .flame{position:absolute;left:50%;bottom:100%;width:14px;height:26px;margin:0 0 5px -7px;transform-origin:50% 100%;
   border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
