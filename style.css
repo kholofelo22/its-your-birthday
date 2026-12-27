@@ -198,3 +198,6 @@ h1,h2,h3{font-family:'Playfair Display',serif;font-weight:700}
   .countdown-clock span{font-size:9px}
   .opening-skip{bottom:14px;right:12px}
 }
+
+.shoot{position:absolute;width:120px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,rgba(255,255,255,0));pointer-events:none;z-index:1;opacity:0;animation:shoot 1.2s ease-out forwards}
+@keyframes shoot{0%{opacity:0;transform:rotate(-25deg) translateX(0)}15%{opacity:1}100%{opacity:0;transform:rotate(-25deg) translateX(-320px)}}

@@ -54,7 +54,9 @@ const CONFIG = {
         { title: "The day we met", text: "You looked really shy. Then I got to know you and found out you were the complete opposite.", photo: "" },
         { title: "When you had my back", text: "You were by my side at my lowest, when I was facing COS110 and losing faith. You're wiser than you know🤞.", photo: "" },
         { title: "Something I never told you", text: "You are a blessing in my life, my manna from heaven.", photo: "" },
-        { title: "What's next", text: "There's a lot planned for next year, and I'll be there whenever you need me.", photo: "" }
+        { title: "What's next", text: "There's a lot planned for next year, and I'll be there whenever you need me.", photo: "" },
+        { title: "Exam season survivors", text: "The late nights, the panic, the voice notes before tests. We made it through 2026 together.", photo: "" },
+        { title: "What I admire about you", text: "You're strong in a way you don't even notice. I notice.", photo: "" }
       ]
     },
     modal: { closeButton: "Close" },
@@ -839,3 +841,43 @@ if (window.AudioEngine && SHOW_TRACKS.length) {
   window.AudioEngine.preload(SHOW_TRACKS.slice(0, 1));
 }
 startCountdownOrPreview();
+
+/* Constellation: each memory star she opens links to the last one */
+const cSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+cSvg.setAttribute('viewBox', '0 0 100 100');
+cSvg.setAttribute('preserveAspectRatio', 'none');
+cSvg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1';
+$('stars').appendChild(cSvg);
+let lastSeen = null;
+document.querySelectorAll('#mstars .mstar').forEach(star => star.addEventListener('click', () => {
+  const pt = [parseFloat(star.style.left), parseFloat(star.style.top)];
+  if (lastSeen && (lastSeen[0] !== pt[0] || lastSeen[1] !== pt[1])) {
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l.setAttribute('x1', lastSeen[0]); l.setAttribute('y1', lastSeen[1]);
+    l.setAttribute('x2', pt[0]); l.setAttribute('y2', pt[1]);
+    l.setAttribute('stroke', 'rgba(243,199,123,.6)');
+    l.setAttribute('stroke-width', '1.5');
+    l.setAttribute('vector-effect', 'non-scaling-stroke');
+    l.setAttribute('pathLength', '1');
+    l.style.strokeDasharray = '1';
+    l.style.strokeDashoffset = '1';
+    l.style.transition = 'stroke-dashoffset 1.2s ease';
+    cSvg.appendChild(l);
+    requestAnimationFrame(() => requestAnimationFrame(() => { l.style.strokeDashoffset = '0'; }));
+  }
+  lastSeen = pt;
+}));
+
+function shootingStar() {
+  const st = $('stars');
+  if (st && st.classList.contains('active')) {
+    const s = document.createElement('div');
+    s.className = 'shoot';
+    s.style.top = (Math.random() * 40) + '%';
+    s.style.left = (30 + Math.random() * 60) + '%';
+    st.appendChild(s);
+    setTimeout(() => s.remove(), 1300);
+  }
+  setTimeout(shootingStar, 4000 + Math.random() * 4000);
+}
+shootingStar();

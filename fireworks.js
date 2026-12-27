@@ -75,6 +75,21 @@
     ctx.fillRect(rocket.x - 52, rocket.y - 52, 104, 104);
     ctx.restore();
 
+    if (shape === 'name' && rocket.points) {
+      var pts = rocket.points;
+      for (var q = 0; q < pts.length; q++) {
+        var gold = q % 4 === 0 ? '#ffffff' : (q % 3 === 0 ? '#ffb3c6' : '#ffe58c');
+        var fly = random(0.7, 1.05);
+        particles.push({ x: rocket.x, y: rocket.y, px: rocket.x, py: rocket.y, sx: rocket.x, sy: rocket.y,
+          tx: pts[q].x, ty: pts[q].y, target: true, fly: fly, hold: reducedMotion ? 2.5 : 3.6,
+          life: fly + (reducedMotion ? 2.5 : 3.6) + 1.6, age: 0, size: random(1.4, 2.1), color: gold, vx: 0, vy: 0 });
+      }
+      for (var sp = 0; sp < 40; sp++) {
+        var ang = random(0, Math.PI * 2), spd = random(60, 220);
+        emit(rocket.x, rocket.y, '#fff8d8', Math.cos(ang) * spd, Math.sin(ang) * spd, random(0.6, 1.2), random(1, 2), 70);
+      }
+      return;
+    }
     for (var i = 0; i < n; i++) {
       var angle, speed, vx, vy;
       if (shape === 'ring') {
@@ -127,6 +142,34 @@
       if (particle.age >= particle.life) { particles.splice(p, 1); continue; }
       particle.px = particle.x;
       particle.py = particle.y;
+      if (particle.target) {
+        var a = particle.age, fly = particle.fly, hold = particle.hold;
+        if (a < fly) {
+          var k = 1 - Math.pow(1 - a / fly, 3);
+          particle.x = particle.sx + (particle.tx - particle.sx) * k;
+          particle.y = particle.sy + (particle.ty - particle.sy) * k;
+        } else if (a < fly + hold) {
+          particle.x = particle.tx + random(-0.5, 0.5);
+          particle.y = particle.ty + random(-0.5, 0.5);
+          particle.px = particle.x; particle.py = particle.y;
+        } else {
+          if (!particle.released) { particle.released = true; particle.vx = random(-14, 14); particle.vy = random(-10, 12); }
+          particle.vy += 38 * dt;
+          particle.x += particle.vx * dt;
+          particle.y += particle.vy * dt;
+        }
+        var na = a < fly ? 1 : (a < fly + hold ? 0.8 + Math.random() * 0.2 : 1 - (a - fly - hold) / (particle.life - fly - hold));
+        ctx.globalAlpha = clamp(na, 0, 1);
+        ctx.fillStyle = particle.color;
+        ctx.beginPath();
+        ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+        ctx.fill();
+        if (a < fly) {
+          ctx.strokeStyle = particle.color; ctx.lineWidth = particle.size * 0.8;
+          ctx.beginPath(); ctx.moveTo(particle.px, particle.py); ctx.lineTo(particle.x, particle.y); ctx.stroke();
+        }
+        continue;
+      }
       particle.vy += particle.gravity * dt;
       particle.x += particle.vx * dt;
       particle.y += particle.vy * dt;
@@ -165,25 +208,25 @@
     var octx = off.getContext('2d');
     if (!octx || !text) return [];
     var safeText = String(text).trim().slice(0, 40);
-    var fontSize = clamp(Math.min(width * 0.12, 76), 28, 76);
-    octx.font = '700 ' + fontSize + 'px system-ui, sans-serif';
+    var fontSize = clamp(Math.min(width * 0.2, 130), 48, 130);
+    octx.font = '600 ' + fontSize + 'px Poppins, system-ui, sans-serif';
     var measured = octx.measureText(safeText).width;
     var w = Math.max(1, Math.min(900, Math.ceil(measured + 20)));
     var h = Math.ceil(fontSize * 1.5);
     off.width = w; off.height = h;
-    octx.font = '700 ' + fontSize + 'px system-ui, sans-serif';
+    octx.font = '600 ' + fontSize + 'px Poppins, system-ui, sans-serif';
     octx.textAlign = 'center'; octx.textBaseline = 'middle';
     octx.fillStyle = '#fff'; octx.fillText(safeText, w / 2, h / 2, w - 8);
     var data;
     try { data = octx.getImageData(0, 0, w, h).data; } catch (e) { return []; }
     var points = [];
-    var stride = Math.max(4, Math.ceil(fontSize / 14));
+    var stride = Math.max(3, Math.round(fontSize / (width < 600 ? 16 : 20)));
     for (var y = 0; y < h; y += stride) {
       for (var x = 0; x < w; x += stride) {
         if (data[(y * w + x) * 4 + 3] > 100) points.push({ x: x, y: y });
       }
     }
-    var scale = Math.min(1, (width * 0.84) / w, (height * 0.3) / h);
+    var scale = Math.min(1, (width * 0.88) / w, (height * 0.32) / h);
     var left = (width - w * scale) / 2;
     var top = height * 0.35 - h * scale / 2;
     return points.map(function (point) {
@@ -199,18 +242,19 @@
       continueShown = true;
       return;
     }
-    var take = Math.min(points.length, reducedMotion ? 10 : 26);
-    var queueLimit = 36;
-    for (var r = rockets.length - 1; rockets.length + take > queueLimit && r >= 0; r--) {
-      if (!rockets[r].user) rockets.splice(r, 1);
+    var cap = reducedMotion ? 160 : (width < 600 ? 320 : 520);
+    if (points.length > cap) {
+      var thin = [];
+      for (var i = 0; i < cap; i++) thin.push(points[(i * points.length / cap) | 0]);
+      points = thin;
     }
-    take = Math.min(take, Math.max(0, queueLimit - rockets.length));
+    maxParticles = points.length + 260;
+    rockets = rockets.filter(function (r) { return r.user; });
     nameStarted = true;
-    for (var i = 0; i < take; i++) {
-      var point = points[(i * points.length / take) | 0];
-      addRocket(point.x, point.y, { shape: 'letter', color: i % 3 ? '#ffe58c' : '#fff', count: reducedMotion ? 5 : 7, speed: 620 });
-    }
-    nameRevealAt = performance.now() + (reducedMotion ? 450 : 1550);
+    var cx = width / 2, cy = height * 0.35;
+    rockets.push({ x: cx, y: height + 8, targetY: cy, speed: 640, color: '#fff1a8', shape: 'name',
+      count: 0, user: false, points: points });
+    nameRevealAt = performance.now() + (reducedMotion ? 2000 : 3400);
   }
 
   var nameText = '';
@@ -252,7 +296,6 @@
     }
     if (elapsed >= duration && !nameStarted) revealName();
     if (nameStarted && !continueShown && now >= nameRevealAt) {
-      if (nameNode) nameNode.textContent = nameText;
       if (continueNode) continueNode.hidden = false;
       continueShown = true;
     }
