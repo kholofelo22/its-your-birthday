@@ -818,4 +818,7 @@ function burst(x, y, n) {
 })();
 
 /* Countdown is the default landing scene. ?preview=1 bypasses it; ?scene=… remains available for testing. */
+if (window.AudioEngine && COUNTDOWN_TRACKS.length) {
+  window.AudioEngine.preload(COUNTDOWN_TRACKS.slice(0, 1));
+}
 startCountdownOrPreview();
