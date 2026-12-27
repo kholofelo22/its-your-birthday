@@ -127,6 +127,8 @@ const CONFIG = {
     
     
     "audio/xigaza-monday.mp3",
+    "audio/Mihlali The Guy, Dankie boi, Mr Thela, Cairo CPT, Sino Msolo, Konke - Wo Lo (Official Music Video).mp3",
+    
     "audio/make-you-proud.mp3",
     "audio/bonnie-clyde.m4a",
     "audio/asibe-happy.mp3",
