@@ -826,4 +826,7 @@ function burst(x, y, n) {
 if (window.AudioEngine && COUNTDOWN_TRACKS.length) {
   window.AudioEngine.preload(COUNTDOWN_TRACKS.slice(0, 1));
 }
+if (window.AudioEngine && SHOW_TRACKS.length) {
+  window.AudioEngine.preload(SHOW_TRACKS.slice(0, 1));
+}
 startCountdownOrPreview();

@@ -15,8 +15,8 @@
   var tracks = [];
   var buffers = [];
   var loading = [];
-  var rawData = [];
-  var rawLoading = [];
+  var rawData = Object.create(null);
+  var rawLoading = Object.create(null);
   var active = false;
   var muted = false;
   var fadingOut = false;
@@ -83,27 +83,28 @@
     tracks = next;
     buffers = new Array(tracks.length);
     loading = new Array(tracks.length);
-    rawData = new Array(tracks.length);
-    rawLoading = new Array(tracks.length);
   }
 
   function fetchBytes(index) {
-    if (rawData[index]) return Promise.resolve(rawData[index]);
-    if (rawLoading[index]) return rawLoading[index];
-    rawLoading[index] = window.fetch(tracks[index], { credentials: 'same-origin' })
+    var url = tracks[index];
+    if (!url) return Promise.resolve(null);
+    if (rawData[url]) return Promise.resolve(rawData[url]);
+    if (rawLoading[url]) return rawLoading[url];
+    rawLoading[url] = window.fetch(url, { credentials: 'same-origin' })
       .then(function (response) {
         if (!response || !response.ok) throw new Error('Audio fetch failed');
         return response.arrayBuffer();
       })
-      .then(function (data) { rawData[index] = data; return data; })
-      .catch(function () { rawLoading[index] = null; return null; });
-    return rawLoading[index];
+      .then(function (data) { rawData[url] = data; return data; })
+      .catch(function () { rawLoading[url] = null; return null; });
+    return rawLoading[url];
   }
 
   function loadTrack(index, runId) {
+    var trackUrl = tracks[index];
     if (buffers[index]) return Promise.resolve(buffers[index]);
     if (loading[index]) return loading[index];
-    if (!tracks[index] || !context) return Promise.resolve(null);
+    if (!trackUrl || !context) return Promise.resolve(null);
 
     loading[index] = fetchBytes(index)
       .then(function (data) {
@@ -122,8 +123,8 @@
       .catch(function () { return null; })
       .then(function (buffer) {
         loading[index] = null;
-        rawData[index] = null;
-        rawLoading[index] = null;
+        rawData[trackUrl] = null;
+        rawLoading[trackUrl] = null;
         if (active && generation === runId && !buffer && index === 0) notifyAudioStatus('error', index);
         if (active && generation === runId && !current && buffer) startFirstReady(runId, index);
         return buffer;
