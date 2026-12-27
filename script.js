@@ -114,10 +114,13 @@ const CONFIG = {
     
     
     "audio/baby-girl.mp3",
+    "audio/Bjaleni(Skinny Malepolana) (feat. Patron West, Jojo Manjaro, Gallarbass, (Aofishehlaga)Steel.mp3",
     "audio/shayla.mp3",
+    
 
     
     "audio/jiki-jiki.mp3",
+    "audio/10 GRAM.mp3",
 
     "audio/Blissbouy - Tshunela ft. Life Enhle (Official Music Video).mp3",
     "audio/Bengu.mp3",
