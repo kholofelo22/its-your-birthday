@@ -108,14 +108,15 @@ const CONFIG = {
   countdownTracks: [
     "audio/kekele-heke.mp3",
     "audio/xigubu.mp3",
+   "audio/PLG Chanty, Gusba Banana & Primo ZA – Macheleni (Official Music Video).mp3",
     
     
-    "audio/asibe-happy.mp3",
+    
     
     "audio/baby-girl.mp3",
     "audio/shayla.mp3",
 
-    "audio/into-ingawe.mp3",
+    
     "audio/jiki-jiki.mp3",
     
     
@@ -123,6 +124,8 @@ const CONFIG = {
     "audio/xigaza-monday.mp3",
     "audio/make-you-proud.mp3",
     "audio/bonnie-clyde.m4a",
+    "audio/asibe-happy.mp3",
+    "audio/into-ingawe.mp3",
     "audio/na-birthday.mp3"
     
   ],
