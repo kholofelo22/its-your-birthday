@@ -110,7 +110,7 @@ const CONFIG = {
     "audio/xigubu.mp3",
    "audio/PLG Chanty, Gusba Banana & Primo ZA – Macheleni (Official Music Video).mp3",
     
-    
+   
     
     
     "audio/baby-girl.mp3",
@@ -118,7 +118,9 @@ const CONFIG = {
 
     
     "audio/jiki-jiki.mp3",
-    
+
+    "audio/Blissbouy - Tshunela ft. Life Enhle (Official Music Video).mp3",
+    "audio/Bengu.mp3",
     
     
     "audio/xigaza-monday.mp3",
