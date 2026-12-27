@@ -151,6 +151,7 @@ const CONFIG = {
 
   // Add { photo: "images/photo.jpg", caption: "..." } or { video: "images/clip.mp4", caption: "..." } per gallery slide.
   gallery: [
+    
     { photo: "images/WhatsApp Image 2026-12-26 at 21.12.43.jpeg", caption: "" },
     { photo: "images/WhatsApp Image 2026-12-26 at 21.12.43 (1).jpeg", caption: "" },
     { video: "images/WhatsApp Video 2026-12-26 at 21.13.07.mp4", caption: "" },
@@ -159,6 +160,7 @@ const CONFIG = {
     { photo: "images/WhatsApp Image 2026-12-26 at 21.16.18 (1).jpeg", caption: "" },
     { video: "images/WhatsApp Video 2026-12-26 at 21.18.22.mp4", caption: "" },
     { video: "images/WhatsApp Video 2026-12-26 at 21.27.14.mp4", caption: "" },
+    { video: "WhatsApp Video 2026-12-27 at 14.17.02.mp4", caption:""},
     { photo: "images/birthday-cake-memory.jpg", caption: "" }
   ],
 
