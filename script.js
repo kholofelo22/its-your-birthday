@@ -125,7 +125,7 @@ const CONFIG = {
     "audio/Blissbouy - Tshunela ft. Life Enhle (Official Music Video).mp3",
     "audio/Bengu.mp3",
     
-    
+    "audio/MaDouble.mp3",
     "audio/xigaza-monday.mp3",
     "audio/Mihlali The Guy, Dankie boi, Mr Thela, Cairo CPT, Sino Msolo, Konke - Wo Lo (Official Music Video).mp3",
     
