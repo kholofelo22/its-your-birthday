@@ -52,11 +52,11 @@ const CONFIG = {
       nextButton: "Next",
       memories: [
         { title: "The day we met", text: "You looked really shy. Then I got to know you and found out you were the complete opposite.", photo: "" },
-        { title: "When you had my back", text: "You were by my side at my lowest, when I was facing COS110 and losing faith. You're wiser than you know🤞.", photo: "" },
-        { title: "Something I never told you", text: "You are a blessing in my life, my manna from heaven.", photo: "" },
+        { title: "When you had my back", text: "You were by my side at my lowest, when I was facing COS110 and losing faith. When they say through thick and thin bara wena mfanak🤞.", photo: "" },
+        { title: "Something I never told you", text: "My initial intention was to make you my girlfriend mara i found something better instead, you are a real impact in my life. ", photo: "" },
         { title: "What's next", text: "There's a lot planned for next year, and I'll be there whenever you need me.", photo: "" },
-        { title: "Exam season survivors", text: "The late nights, the panic, the voice notes before tests. We made it through 2026 together.", photo: "" },
-        { title: "What I admire about you", text: "You're strong in a way you don't even notice. I notice.", photo: "" }
+        { title: "Exam season survivors", text: "The late nights, the panic, the long study sessions before tests. We made it through 2026 together.", photo: "" },
+        { title: "What I admire about you", text: "Your huge head carries a lot of knowledge. A wise woman once said...", photo: "images/WhatsApp Image 2026-12-28 at 13.41.35.jpeg" }
       ]
     },
     modal: { closeButton: "Close" },
