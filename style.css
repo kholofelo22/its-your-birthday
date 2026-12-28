@@ -201,3 +201,22 @@ h1,h2,h3{font-family:'Playfair Display',serif;font-weight:700}
 
 .shoot{position:absolute;width:120px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,rgba(255,255,255,0));pointer-events:none;z-index:1;opacity:0;animation:shoot 1.2s ease-out forwards}
 @keyframes shoot{0%{opacity:0;transform:rotate(-25deg) translateX(0)}15%{opacity:1}100%{opacity:0;transform:rotate(-25deg) translateX(-320px)}}
+
+/* ===== Heart constellation ===== */
+.heart-svg{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:min(88vw,62vh);height:min(80vw,56vh);z-index:1;pointer-events:none;overflow:visible}
+.hg-ghost{fill:none;stroke:rgba(255,255,255,.08);stroke-width:.25;stroke-dasharray:.6 .9}
+.hg-arc{fill:none;stroke:#f3c77b;stroke-width:.45;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:url(#hgGlow);transition:stroke-dashoffset 1.6s cubic-bezier(.65,0,.35,1)}
+.hg-arc.on{stroke-dashoffset:0}
+.hg-outline{fill:none;stroke:#ffe3a6;stroke-width:.55;opacity:0;filter:url(#hgGlow);transition:opacity 1s ease}
+.heart-svg.closed .hg-outline{opacity:1}
+.hg-fill{fill:url(#hgFill);opacity:.92}
+.hg-wave{fill:none;stroke:#ffd1dc;stroke-width:.35;opacity:0}
+.heart-svg.full #hgBeat{transform-origin:0 0;animation:hgBeat 1.4s ease-in-out infinite}
+.heart-svg.full{filter:drop-shadow(0 0 18px rgba(255,64,120,.55)) drop-shadow(0 0 40px rgba(243,199,123,.35))}
+@keyframes hgBeat{0%,100%{transform:scale(1)}14%{transform:scale(1.07)}28%{transform:scale(1)}42%{transform:scale(1.05)}70%{transform:scale(1)}}
+.hg-spark{animation:hgSpark 2.2s ease-out forwards;opacity:0}
+@keyframes hgSpark{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+.heart-line{position:absolute;left:0;right:0;bottom:96px;z-index:3;text-align:center;font-size:clamp(20px,5.5vw,30px);color:#ffe3a6;text-shadow:0 0 16px rgba(255,64,120,.7);opacity:0;transform:translateY(12px);transition:opacity 1.4s ease,transform 1.4s ease;padding:0 20px}
+.heart-line.show{opacity:1;transform:none}
+.heart-svg.full ~ #mstars .mstar{box-shadow:0 0 14px 5px rgba(255,225,160,.9)}
+@media (prefers-reduced-motion:reduce){.heart-svg.full #hgBeat{animation:none}.hg-arc{transition:none}}

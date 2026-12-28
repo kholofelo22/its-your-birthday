@@ -49,6 +49,7 @@ const CONFIG = {
     stars: {
       heading: "Every star is a memory",
       instruction: "Tap the glowing ones.",
+      finale: "Every memory leads back to you, Akani. ❤️",
       nextButton: "Next",
       memories: [
         { title: "The day we met", text: "You looked really shy. Then I got to know you and found out you were the complete opposite.", photo: "" },
@@ -841,32 +842,6 @@ if (window.AudioEngine && SHOW_TRACKS.length) {
   window.AudioEngine.preload(SHOW_TRACKS.slice(0, 1));
 }
 startCountdownOrPreview();
-
-/* Constellation: each memory star she opens links to the last one */
-const cSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-cSvg.setAttribute('viewBox', '0 0 100 100');
-cSvg.setAttribute('preserveAspectRatio', 'none');
-cSvg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1';
-$('stars').appendChild(cSvg);
-let lastSeen = null;
-document.querySelectorAll('#mstars .mstar').forEach(star => star.addEventListener('click', () => {
-  const pt = [parseFloat(star.style.left), parseFloat(star.style.top)];
-  if (lastSeen && (lastSeen[0] !== pt[0] || lastSeen[1] !== pt[1])) {
-    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    l.setAttribute('x1', lastSeen[0]); l.setAttribute('y1', lastSeen[1]);
-    l.setAttribute('x2', pt[0]); l.setAttribute('y2', pt[1]);
-    l.setAttribute('stroke', 'rgba(243,199,123,.6)');
-    l.setAttribute('stroke-width', '1.5');
-    l.setAttribute('vector-effect', 'non-scaling-stroke');
-    l.setAttribute('pathLength', '1');
-    l.style.strokeDasharray = '1';
-    l.style.strokeDashoffset = '1';
-    l.style.transition = 'stroke-dashoffset 1.2s ease';
-    cSvg.appendChild(l);
-    requestAnimationFrame(() => requestAnimationFrame(() => { l.style.strokeDashoffset = '0'; }));
-  }
-  lastSeen = pt;
-}));
 
 function shootingStar() {
   const st = $('stars');
