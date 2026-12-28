@@ -110,33 +110,28 @@ const CONFIG = {
   },
   countdownTracks: [
     "audio/kekele-heke.mp3",
-    "audio/xigubu.mp3",
-   "audio/PLG Chanty, Gusba Banana & Primo ZA – Macheleni (Official Music Video).mp3",
-    
-   
-    
-    
-    "audio/baby-girl.mp3",
+    "audio/Bengu.mp3",
     "audio/Bjaleni(Skinny Malepolana) (feat. Patron West, Jojo Manjaro, Gallarbass, (Aofishehlaga)Steel.mp3",
-    "audio/shayla.mp3",
-    
-
-    
+    "audio/xigubu.mp3",
     "audio/jiki-jiki.mp3",
     "audio/10 GRAM.mp3",
-
-    "audio/Blissbouy - Tshunela ft. Life Enhle (Official Music Video).mp3",
-    "audio/Bengu.mp3",
-    
-    "audio/MaDouble.mp3",
     "audio/xigaza-monday.mp3",
+    "audio/Blissbouy - Tshunela ft. Life Enhle (Official Music Video).mp3",
+    "audio/na-birthday.mp3",
+    "audio/shayla.mp3",
+   "audio/PLG Chanty, Gusba Banana & Primo ZA – Macheleni (Official Music Video).mp3",
+   "audio/MaDouble.mp3",
+    "audio/baby-girl.mp3",
+  
+    
+    
     "audio/Mihlali The Guy, Dankie boi, Mr Thela, Cairo CPT, Sino Msolo, Konke - Wo Lo (Official Music Video).mp3",
     
     "audio/make-you-proud.mp3",
     "audio/bonnie-clyde.m4a",
     "audio/asibe-happy.mp3",
     "audio/into-ingawe.mp3",
-    "audio/na-birthday.mp3"
+    
     
   ],
   showTracks: [
